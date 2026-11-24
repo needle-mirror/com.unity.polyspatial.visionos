@@ -79,7 +79,7 @@ class LoadingShaderGraph: CachedShaderGraph {
         if var asyncCommandId = self.asyncCommandId {
             var command: PolySpatialCommand = .createOrUpdateShaderMaterialAsset
             var result = true
-            PolySpatialRealityKit.instance.SendHostCommand(.asyncResponse, &asyncCommandId, &command, &result)
+            PolySpatialRealityKit.instance.SendHostCommand(.completeAsyncRequest, &asyncCommandId, &command, &result)
         }
     }
 
@@ -90,7 +90,7 @@ class LoadingShaderGraph: CachedShaderGraph {
         if var asyncCommandId = self.asyncCommandId {
             var command: PolySpatialCommand = .createOrUpdateShaderMaterialAsset
             var result = false
-            PolySpatialRealityKit.instance.SendHostCommand(.asyncResponse, &asyncCommandId, &command, &result)
+            PolySpatialRealityKit.instance.SendHostCommand(.completeAsyncRequest, &asyncCommandId, &command, &result)
         }
 
         let errorMaterial = PolySpatialRealityKit.instance.LogWarningAndGetMaterial(

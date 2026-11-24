@@ -12,7 +12,7 @@ internal enum Unity_PolySpatial_PolySpatialMagicCookie: UInt64, FlatbuffersVecto
   internal typealias T = UInt64
   internal static var byteSize: Int { return MemoryLayout<UInt64>.size }
   internal var value: UInt64 { return self.rawValue }
-  case value = 1793814945406090000
+  case value = 1795200296526216000
 
   internal static var max: Unity_PolySpatial_PolySpatialMagicCookie { return .value }
   internal static var min: Unity_PolySpatial_PolySpatialMagicCookie { return .value }
@@ -23,7 +23,7 @@ internal enum Unity_PolySpatial_Internals_PolySpatialProtocolVersion: UInt32, Fl
   internal typealias T = UInt32
   internal static var byteSize: Int { return MemoryLayout<UInt32>.size }
   internal var value: UInt32 { return self.rawValue }
-  case value = 4170
+  case value = 4174
 
   internal static var max: Unity_PolySpatial_Internals_PolySpatialProtocolVersion { return .value }
   internal static var min: Unity_PolySpatial_Internals_PolySpatialProtocolVersion { return .value }
@@ -330,36 +330,6 @@ internal struct Unity_PolySpatial_Internals_PolySpatialAssetCommandMetadataFlags
   internal static let none: Unity_PolySpatial_Internals_PolySpatialAssetCommandMetadataFlags = []
   internal static let all: Unity_PolySpatial_Internals_PolySpatialAssetCommandMetadataFlags = [.dataHashSet, .progressive, .progressiveComplete, .previewQuality, .originalQuality, .isStatic]
   internal static var min: Unity_PolySpatial_Internals_PolySpatialAssetCommandMetadataFlags { [] }
-}
-
-
-///  Describes the transform data for an entity in a transform delta buffer
-internal struct Unity_PolySpatial_Internals_PolySpatialTransformDeltaFlags: OptionSet, Enum, Verifiable {
-  internal typealias T = UInt8
-  internal let rawValue: T
-
-  internal init(rawValue: T) {
-    self.rawValue = rawValue
-  }
-
-  internal static var byteSize: Int { return MemoryLayout<UInt8>.size }
-  internal var value: UInt8 { return self.rawValue }
-  ///  The entity did not have a transform update in the previous frame
-  internal static let isNewEntry = Unity_PolySpatial_Internals_PolySpatialTransformDeltaFlags(rawValue: 1)
-  ///  The entity did not have a transform update this frame
-  internal static let isFinalEntry = Unity_PolySpatial_Internals_PolySpatialTransformDeltaFlags(rawValue: 2)
-  ///  The index into the previous frame's transform delta that matches this entry
-  internal static let hasPreviousIndex = Unity_PolySpatial_Internals_PolySpatialTransformDeltaFlags(rawValue: 4)
-  ///  The entry contains a Vector3 position
-  internal static let hasPosition = Unity_PolySpatial_Internals_PolySpatialTransformDeltaFlags(rawValue: 8)
-  ///  The entry contains a Quaternion rotation
-  internal static let hasRotation = Unity_PolySpatial_Internals_PolySpatialTransformDeltaFlags(rawValue: 16)
-  ///  The entry contains a Vector3 scale
-  internal static let hasScale = Unity_PolySpatial_Internals_PolySpatialTransformDeltaFlags(rawValue: 32)
-
-  internal static let none: Unity_PolySpatial_Internals_PolySpatialTransformDeltaFlags = []
-  internal static let all: Unity_PolySpatial_Internals_PolySpatialTransformDeltaFlags = [.isNewEntry, .isFinalEntry, .hasPreviousIndex, .hasPosition, .hasRotation, .hasScale]
-  internal static var min: Unity_PolySpatial_Internals_PolySpatialTransformDeltaFlags { [] }
 }
 
 
@@ -928,38 +898,6 @@ internal enum Unity_PolySpatial_Internals_PolySpatialGraphicsFormat: Int32, Flat
 }
 
 
-///  Encoding format for a buffer asset.
-internal enum Unity_PolySpatial_Internals_PolySpatialEncoding: Int32, FlatbuffersVectorInitializable, Enum, Verifiable {
-  internal typealias T = Int32
-  internal static var byteSize: Int { return MemoryLayout<Int32>.size }
-  internal var value: Int32 { return self.rawValue }
-  ///  Buffer asset is a binary blob.
-  case binary = 0
-  ///  Buffer asset is a UTF8 text string.
-  case utf8 = 1
-
-  internal static var max: Unity_PolySpatial_Internals_PolySpatialEncoding { return .utf8 }
-  internal static var min: Unity_PolySpatial_Internals_PolySpatialEncoding { return .binary }
-}
-
-
-///  Enumeration describing the type of data that is in the buffer.
-internal enum Unity_PolySpatial_Internals_PolySpatialBufferDescription: Int32, FlatbuffersVectorInitializable, Enum, Verifiable {
-  internal typealias T = Int32
-  internal static var byteSize: Int { return MemoryLayout<Int32>.size }
-  internal var value: Int32 { return self.rawValue }
-  ///  The buffer data describes a MaterialX shader.
-  case materialX = 0
-  ///  The buffer data describes a Unity shader.
-  case unityShader = 1
-  ///  The buffer data describes a material property map.
-  case materialPropertyMap = 2
-
-  internal static var max: Unity_PolySpatial_Internals_PolySpatialBufferDescription { return .materialPropertyMap }
-  internal static var min: Unity_PolySpatial_Internals_PolySpatialBufferDescription { return .materialX }
-}
-
-
 ///  Enumeration representing culling modes for face rendering.
 internal enum Unity_PolySpatial_Internals_PolySpatialCullMode: Int32, FlatbuffersVectorInitializable, Enum, Verifiable {
   internal typealias T = Int32
@@ -1295,8 +1233,11 @@ internal enum Unity_PolySpatial_Internals_PolySpatialPlayableType: Int32, Flatbu
   case animationPose = 7
   case animationMotionXtoDelta = 8
   case animationOffset = 9
+  ///  Public audio types follow the internal block so the PlayablesBridge casts above stay valid.
+  case audioClip = 10
+  case audioMixer = 11
 
-  internal static var max: Unity_PolySpatial_Internals_PolySpatialPlayableType { return .animationOffset }
+  internal static var max: Unity_PolySpatial_Internals_PolySpatialPlayableType { return .audioMixer }
   internal static var min: Unity_PolySpatial_Internals_PolySpatialPlayableType { return .unsupported }
 }
 
@@ -1320,8 +1261,9 @@ internal enum Unity_PolySpatial_Internals_PolySpatialPlayableOutputType: Int32, 
   internal var value: Int32 { return self.rawValue }
   case unsupported = 0
   case animation = 1
+  case audio = 2
 
-  internal static var max: Unity_PolySpatial_Internals_PolySpatialPlayableOutputType { return .animation }
+  internal static var max: Unity_PolySpatial_Internals_PolySpatialPlayableOutputType { return .audio }
   internal static var min: Unity_PolySpatial_Internals_PolySpatialPlayableOutputType { return .unsupported }
 }
 
@@ -1337,11 +1279,30 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableSharedFlags: Opti
 
   internal static var byteSize: Int { return MemoryLayout<UInt16>.size }
   internal var value: UInt16 { return self.rawValue }
+  internal static let isPlaying = Unity_PolySpatial_Internals_PolySpatialPlayableSharedFlags(rawValue: 16384)
   internal static let isDone = Unity_PolySpatial_Internals_PolySpatialPlayableSharedFlags(rawValue: 32768)
 
   internal static let none: Unity_PolySpatial_Internals_PolySpatialPlayableSharedFlags = []
-  internal static let all: Unity_PolySpatial_Internals_PolySpatialPlayableSharedFlags = [.isDone]
+  internal static let all: Unity_PolySpatial_Internals_PolySpatialPlayableSharedFlags = [.isPlaying, .isDone]
   internal static var min: Unity_PolySpatial_Internals_PolySpatialPlayableSharedFlags { [] }
+}
+
+
+internal struct Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableFlags: OptionSet, Enum, Verifiable {
+  internal typealias T = UInt16
+  internal let rawValue: T
+
+  internal init(rawValue: T) {
+    self.rawValue = rawValue
+  }
+
+  internal static var byteSize: Int { return MemoryLayout<UInt16>.size }
+  internal var value: UInt16 { return self.rawValue }
+  internal static let looped = Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableFlags(rawValue: 1)
+
+  internal static let none: Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableFlags = []
+  internal static let all: Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableFlags = [.looped]
+  internal static var min: Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableFlags { [] }
 }
 
 
@@ -2310,28 +2271,26 @@ internal enum Unity_PolySpatial_Internals_PolySpatialCommand: Int32, Flatbuffers
   case invalid = 0
   /// --- Category for system commands sent from app to host ---
   case systemCommandCategory = 256
-  ///  Send an async response to a host command; args are guid, the original command, and response data.
-  case asyncResponse = 257
   ///  Pass the instance of the PolySpatial API to a platform.
-  case setSimulationHostApi = 258
+  case setSimulationHostApi = 257
   ///  Send some configuration bits to the platform (see PolySpatialRuntimeFlags enum)
-  case setRuntimeFlags = 259
+  case setRuntimeFlags = 258
   ///  Sent as a response to a host requesting to sync time - the app will send
   ///  its current time stamp, as well as the time stamp when the host first requested a time sync.
-  case pingEcho = 260
-  case echoConsoleLogMessage = 261
+  case echoPing = 259
+  case echoConsoleLogMessages = 260
   ///  Requests to verify the host state.
-  case verifyState = 262
+  case verifyState = 261
   ///  Notify a host that it should end all sessions and connections. Intended to be sent from a temporary connection
   ///  that will then close. Allows for editor menu actions to force a host back into a Ready state.
-  case endAllSessionsAndConnections = 263
+  case endAllSessionsAndConnections = 262
   ///  Adds an ICE candidate for WebRTC communication.
-  case addRtcIceCandidate = 264
+  case addRtcIceCandidate = 263
   ///  Sets a remote session description for WebRTC communication.
-  case setRtcRemoteDescription = 265
+  case setRtcRemoteDescription = 264
   ///  Create a new property bag off of the specified schema.
   ///  Send/Receive schema through SchemaHandler.
-  case createGenericSerializationSchema = 266
+  case createGenericSerializationSchemas = 265
   /// --- Category for app system commands ---
   case lifecycleCommandCategory = 512
   ///  Sent when a network connection is first formed. The host will ack this
@@ -2361,13 +2320,13 @@ internal enum Unity_PolySpatial_Internals_PolySpatialCommand: Int32, Flatbuffers
   ///  (see PolySpatialEnvironmentCapabilities.FrameLock).
   ///  Sent by Unity at the top of each frame to signal the UGC host that it is
   ///  ready to receive fresh input. The host processes queued commands until it
-  ///  encounters this, then samples input and replies with InputReady.
-  case readyForInput = 520
+  ///  encounters this, then samples input and replies with ReportInputReady.
+  case reportReadyForInput = 520
   /// --- Category for asset commands sent from app to host ---
   case assetCommandCategory = 768
   ///  delete a given resource matching
   ///  an specific PolySpatialAssetID.
-  case deleteAsset = 769
+  case destroyAsset = 769
   ///  Asks the platform to create or update a mesh resources
   ///  given data provided by a PolySpatialMesh instance.
   case createOrUpdateMeshAsset = 770
@@ -2378,212 +2337,194 @@ internal enum Unity_PolySpatial_Internals_PolySpatialCommand: Int32, Flatbuffers
   case createOrUpdateTextureAsset = 772
   ///  Create or update a texture resource based on a native resource pointer.
   case createOrUpdateNativeTextureAsset = 773
-  ///  Create or update a resource based on data
-  ///  in a PolySpatialBufferData instance.
-  case createOrUpdateBufferAsset = 774
   ///  Create or update a font material
   ///  resource based on data in a PolySpatialUnlitMaterial instance.
-  case createOrUpdateFontMaterialAsset = 775
+  case createOrUpdateFontMaterialAsset = 774
   ///  Create or update a material
   ///  resource based on data in a PolySpatialUnlitMaterial instance.
-  case createOrUpdateUnlitMaterialAsset = 776
+  case createOrUpdateUnlitMaterialAsset = 775
   ///  Create or update a material
   ///  resource based on data in a PolySpatialPBRMaterial instance.
-  case createOrUpdatePbrmaterialAsset = 777
+  case createOrUpdatePbrmaterialAsset = 776
   ///  Create or update a shader material
   ///  resource based on data in a PolySpatialShaderMaterial instance.
-  case createOrUpdateShaderMaterialAsset = 778
+  case createOrUpdateShaderMaterialAsset = 777
   ///  Create or update a occlusion material
   ///  resource based on data in a PolySpatialOcclusionMaterial instance.
-  case createOrUpdateOcclusionMaterialAsset = 779
+  case createOrUpdateOcclusionMaterialAsset = 778
   ///  Create or update an unlit particle material
   ///  resource based on data in a PolySpatialParticleMaterial instance.
-  case createOrUpdateLitParticleMaterialAsset = 780
+  case createOrUpdateLitParticleMaterialAsset = 779
   ///  Create or update an unlit particle material
   ///  resource based on data in a PolySpatialParticleMaterial instance.
-  case createOrUpdateUnlitParticleMaterialAsset = 781
+  case createOrUpdateUnlitParticleMaterialAsset = 780
   ///  Create or update a shader asset
-  case createShaderAsset = 782
+  case createShaderAsset = 781
   ///  Async create or update a shader asset
-  case createShaderAssetAsync = 783
+  case createShaderAssetAsync = 782
   ///  Create or update a shader property map
   ///  for a shader resource.
-  case createShaderPropertyMap = 784
+  case createShaderPropertyMap = 783
   ///  Create or update a TMP font asset
   ///  for platformst that support TMP.
-  case createOrUpdateTmpFontAsset = 785
+  case createOrUpdateTmpFontAsset = 784
   ///  Create or update a binary font asset
   ///  for platforms that support TT/OT fonts
   ///  and not TMP fonts.
-  case createOrUpdateFontAsset = 786
+  case createOrUpdateFontAsset = 785
   ///  Creates or updated AudioClips
-  case createOrUpdateAudioClipAsset = 787
+  case createOrUpdateAudioClipAsset = 786
   ///  Notify a Host's asset cache that an asset is now in use, meaning it cannot be a candidate for cleanup
-  case markAssetInUse = 788
+  case markAssetInUse = 787
   ///  Notify a Host's asset cache that an asset is no longer in use, meaning it is now a candidate for cleanup
-  case markAssetNotInUse = 789
+  case markAssetNotInUse = 788
   ///  Confirmation from the App to Host that asset cache entries can be removed
-  case removeAssetCacheEntries = 790
+  case removeAssetCacheEntries = 789
   ///  Notify a Host's asset cache that an asset stored in the host should be registered.
-  case markLocalAssetInUse = 791
+  case markLocalAssetInUse = 790
   ///  Create or update an asset that has been serialized with PolySpatial serialization.
-  case createOrUpdateGenericAsset = 792
+  case createOrUpdateGenericAsset = 791
   ///  Notify a host that a scene was loaded.
-  case sceneLoaded = 793
+  case reportSceneLoaded = 792
   ///  Contains a serialized UGC asset file
-  case loadUgcAssetFile = 794
+  case loadUgcAssetFile = 793
   ///  Asset stored externally through the external-asset registry.
-  case resolveExternalAsset = 795
+  case resolveExternalAsset = 794
   ///  Create or update an asset that has been serialized into an asset bundle.
-  case createOrUpdateBundledAsset = 796
+  case createOrUpdateBundledAsset = 795
   ///  Set the current values of exposed parameters on a previously transferred AudioMixer.
-  case setAudioMixerParameters = 797
+  case setAudioMixerParameters = 796
   ///  Replay a runtime snapshot-transition request on a previously transferred AudioMixer.
-  case transitionAudioMixerToSnapshots = 798
+  case transitionAudioMixerToSnapshots = 797
   /// --- Category for entity commands sent from app to host ---
   case entityCommandCategory = 1024
   ///  set or update the transform information for an entity.
   case setEntityTransforms = 1025
   ///  delete an array of entities
-  case deleteEntities = 1026
-  ///  set the state of an array of entities. first arg is length,
-  ///  second arg is an array of IDs, third is a singular state (only 1 bit, "enabled")
-  case setEntitiesState = 1027
+  case destroyEntities = 1026
+  ///  Set the layer, active flag and target player of each listed entity.
+  case setEntityStates = 1027
   ///  set the parent entity of a given entity.
   case setEntityParents = 1028
   case setEntityDebugInfo = 1029
   case addEntitiesWithTransforms = 1030
-  ///  Update the transform information for an entity based on previously received delta information
-  case setEntityTransformDeltas = 1031
-  ///  Update the transform information for an entity with interpolated values
-  case setEntityInterpolatedTransformDeltas = 1032
   ///  Quantized, integer-delta-coded transform payload for the recording stream.
   ///  Decoded back into SetEntityTransforms before it reaches a backend.
-  case setEntityTransformsQuantized = 1033
+  case setEntityTransformsQuantized = 1031
   /// --- Category for component commands sent from app to host ---
   case componentCommandCategory = 1280
-  ///  Create/update/destroy a renderable mesh
-  case createOrUpdateMeshRenderer = 1281
-  case destroyMeshRenderer = 1282
-  ///  Create/update/destroy a skinned mesh
-  case createOrUpdateSkinnedMeshRenderer = 1283
-  case destroySkinnedMeshRenderer = 1284
-  ///  update a skinned mesh's blend shape weights.
-  case setSkinnedMeshBlendShapeData = 1285
-  case setSkinnedMeshSkeletonPose = 1286
-  ///  Create/update/destroy a light
-  case createOrUpdateLight = 1287
-  case destroyLight = 1288
-  ///  Create/update/destroy a particle system
-  case createOrUpdateParticleSystem = 1289
-  case destroyParticleSystem = 1290
-  ///  Create/update/destroy a particle force field
-  case createOrUpdateParticleForceField = 1291
-  case destroyParticleForceField = 1292
-  ///  Create/update/destroy a line renderer.
-  case createOrUpdateLineRenderer = 1293
-  case destroyLineRenderer = 1294
-  ///  Create/update/destroy a trail renderer.
-  case createOrUpdateTrailRenderer = 1295
-  case destroyTrailRenderer = 1296
-  ///  Create/update/destroy a sprite item.
-  case createOrUpdateSpriteRenderer = 1297
-  case destroySpriteRenderer = 1298
-  ///  Create/update/destroy an audio source
-  case createOrUpdateAudioSource = 1299
-  case destroyAudioSource = 1300
-  ///  Create/update/destroy the mask information for a sprite mask.
-  case createOrUpdateSpriteMask = 1301
-  case destroySpriteMask = 1302
-  case createOrUpdateVisionOssortingGroup = 1303
-  case destroyVisionOssortingGroup = 1304
-  ///  Create/update/destroy a video player component
-  case createOrUpdateVideoPlayer = 1305
-  case destroyVideoPlayer = 1306
-  ///  Create/update/destroy a collider component
-  case createOrUpdateCollider = 1307
-  case destroyCollider = 1308
-  ///  Create/update/destroy a VisionOSNativeText component.
-  case createOrUpdateVisionOsnativeText = 1309
-  case destroyVisionOsnativeText = 1310
-  ///  set or update data for stereo renderer component
-  case setStereoRendererComponentData = 1311
-  case createOrUpdateVisionOsimageBasedLight = 1312
-  case destroyVisionOsimageBasedLight = 1313
-  case createOrUpdateVisionOsimageBasedLightReceiver = 1314
-  case destroyVisionOsimageBasedLightReceiver = 1315
-  ///  Create/update/destroy an environment lighting configuration component.
-  case createOrUpdateVisionOsenvironmentLightingConfiguration = 1316
-  case destroyVisionOsenvironmentLightingConfiguration = 1317
-  ///  Create/update/destroy a renderable canvas
-  case createOrUpdateCanvasRenderer = 1318
-  case destroyCanvasRenderer = 1319
-  ///  Create/update/destroy an alignment marker.
-  case createOrUpdateAlignmentMarker = 1320
-  case destroyAlignmentMarker = 1321
-  ///  Create/update/destroy a rendering volume component.
-  case createOrUpdateRenderingVolume = 1322
-  case destroyRenderingVolume = 1323
-  ///  Create/update/destroy a serialized generic component.
-  case createOrUpdateGenericComponent = 1324
-  ///  Synchronize generic component persistent data allocations.
-  case createOrUpdateGenericComponentData = 1325
-  case destroyGenericComponent = 1326
-  ///  Create/update/destroy a halo component
-  case createOrUpdateHalo = 1327
-  case destroyHalo = 1328
-  ///  Create/update/destroy a character component.
-  case createOrUpdateCharacter = 1329
-  case destroyCharacter = 1330
-  ///  Create/update/destroy an input handler component.
-  case createOrUpdateInputHandler = 1331
-  case destroyInputHandler = 1332
-  ///  Update an input handler's state.
-  case setInputHandlerState = 1333
-  ///  Create/update/destroy a LOD group component.
-  case createOrUpdateLodgroup = 1334
-  case destroyLodgroup = 1335
-  ///  Create/update/destroy an animator.
-  case createOrUpdateAnimator = 1336
-  case destroyAnimator = 1337
-  ///  Update an animator's controller parameters.
-  case updateAnimatorParameters = 1338
-  ///  Create/update/destroy a playable graph.
-  case createOrUpdatePlayableGraph = 1339
-  case destroyPlayableGraph = 1340
-  ///  Create/update/destroy a playable director.
-  case createOrUpdatePlayableDirector = 1341
-  case destroyPlayableDirector = 1342
+  ///  Create/update/destroy renderable meshes
+  case createOrUpdateMeshRenderers = 1281
+  case destroyMeshRenderers = 1282
+  ///  Create/update/destroy skinned meshes
+  case createOrUpdateSkinnedMeshRenderers = 1283
+  case destroySkinnedMeshRenderers = 1284
+  ///  Set the blend shape weights of each listed skinned mesh.
+  case setSkinnedMeshBlendShapeWeights = 1285
+  case setSkinnedMeshSkeletonPoses = 1286
+  ///  Create/update/destroy lights
+  case createOrUpdateLights = 1287
+  case destroyLights = 1288
+  ///  Create/update/destroy particle systems
+  case createOrUpdateParticleSystems = 1289
+  case destroyParticleSystems = 1290
+  ///  Create/update/destroy particle force fields
+  case createOrUpdateParticleForceFields = 1291
+  case destroyParticleForceFields = 1292
+  ///  Create/update/destroy line renderers.
+  case createOrUpdateLineRenderers = 1293
+  case destroyLineRenderers = 1294
+  ///  Create/update/destroy trail renderers.
+  case createOrUpdateTrailRenderers = 1295
+  case destroyTrailRenderers = 1296
+  ///  Create/update/destroy sprite items.
+  case createOrUpdateSpriteRenderers = 1297
+  case destroySpriteRenderers = 1298
+  ///  Create/update/destroy audio sources
+  case createOrUpdateAudioSources = 1299
+  case destroyAudioSources = 1300
+  ///  Create/update/destroy the mask information for sprite masks.
+  case createOrUpdateSpriteMasks = 1301
+  case destroySpriteMasks = 1302
+  case createOrUpdateVisionOssortingGroups = 1303
+  case destroyVisionOssortingGroups = 1304
+  ///  Create/update/destroy video player components
+  case createOrUpdateVideoPlayers = 1305
+  case destroyVideoPlayers = 1306
+  ///  Create/update/destroy collider components
+  case createOrUpdateColliders = 1307
+  case destroyColliders = 1308
+  ///  Create/update/destroy VisionOSNativeText components.
+  case createOrUpdateVisionOsnativeTexts = 1309
+  case destroyVisionOsnativeTexts = 1310
+  case createOrUpdateVisionOsimageBasedLights = 1311
+  case destroyVisionOsimageBasedLights = 1312
+  case createOrUpdateVisionOsimageBasedLightReceivers = 1313
+  case destroyVisionOsimageBasedLightReceivers = 1314
+  ///  Create/update/destroy environment lighting configuration components.
+  case createOrUpdateVisionOsenvironmentLightingConfigurations = 1315
+  case destroyVisionOsenvironmentLightingConfigurations = 1316
+  ///  Create/update/destroy renderable canvases
+  case createOrUpdateCanvasRenderers = 1317
+  case destroyCanvasRenderers = 1318
+  ///  Create/update/destroy alignment markers.
+  case createOrUpdateAlignmentMarkers = 1319
+  case destroyAlignmentMarkers = 1320
+  ///  Create/update/destroy rendering volume components.
+  case createOrUpdateRenderingVolumes = 1321
+  case destroyRenderingVolumes = 1322
+  ///  Create/update/destroy serialized generic components.
+  ///  Create's args are the component handles, each component's data size, and the data concatenated. The data
+  ///  args are empty except on the wire and in recordings.
+  case createOrUpdateGenericComponents = 1323
+  case destroyGenericComponents = 1324
+  ///  Create/update/destroy halo components
+  case createOrUpdateHalos = 1325
+  case destroyHalos = 1326
+  ///  Create/update/destroy character components.
+  case createOrUpdateCharacters = 1327
+  case destroyCharacters = 1328
+  ///  Create/update/destroy input handler components.
+  case createOrUpdateInputHandlers = 1329
+  case destroyInputHandlers = 1330
+  ///  Set the state of each listed input handler.
+  case setInputHandlerStates = 1331
+  ///  Create/update/destroy LOD group components.
+  case createOrUpdateLodgroups = 1332
+  case destroyLodgroups = 1333
+  ///  Create/update/destroy animators.
+  case createOrUpdateAnimators = 1334
+  case destroyAnimators = 1335
+  ///  Set the controller parameter values of each listed animator.
+  case setAnimatorParameters = 1336
+  ///  Create/update/destroy playable graphs.
+  case createOrUpdatePlayableGraphs = 1337
+  case destroyPlayableGraphs = 1338
+  ///  Create/update/destroy playable directors.
+  case createOrUpdatePlayableDirectors = 1339
+  case destroyPlayableDirectors = 1340
   /// --- Category for camera commands sent from app to host ---
   case cameraCommandCategory = 1536
-  ///  Request the current camera pose from a platform.
-  case getCameraPose = 1537
-  ///  Create/update/destroy a camera.
-  case createOrUpdateCamera = 1538
-  case destroyCamera = 1539
-  ///  Create/update/destroy a volume camera.
-  case createOrUpdateVolumeCamera = 1540
-  case destroyVolumeCamera = 1541
-  ///  OBSOLETE - take a screenshot and save it to disk.
-  case takeScreenshot = 1542
-  ///  take a screenshot with given camera params and return PNG bytes via ScreenshotResult
-  case screenshot = 1543
-  ///  set data for stereo renderer framebuffer
-  case setStereoRendererFramebuffer = 1544
+  ///  Create/update/destroy cameras.
+  case createOrUpdateCameras = 1537
+  case destroyCameras = 1538
+  ///  Create/update/destroy volume cameras.
+  case createOrUpdateVolumeCameras = 1539
+  case destroyVolumeCameras = 1540
   /// --- Category for general graphics commands sent from app to host ---
   case graphicsCommandCategory = 1792
-  ///  Create/update/destroy a UI graphic
-  case createOrUpdateUigraphic = 1793
-  case destroyUigraphic = 1794
-  ///  Create/update/destroy a HoverEffect component.
-  case createOrUpdateVisionOshoverEffect = 1795
-  case destroyVisionOshoverEffect = 1796
-  ///  Create/update/destroy a GroundingShadow component.
-  case createOrUpdateVisionOsgroundingShadow = 1797
-  case destroyVisionOsgroundingShadow = 1798
-  ///  Create/update/destroy a Billboard component.
-  case createOrUpdateVisionOsbillboard = 1799
-  case destroyVisionOsbillboard = 1800
+  ///  Create/update/destroy UI graphics
+  case createOrUpdateUigraphics = 1793
+  case destroyUigraphics = 1794
+  ///  Create/update/destroy HoverEffect components.
+  case createOrUpdateVisionOshoverEffects = 1795
+  case destroyVisionOshoverEffects = 1796
+  ///  Create/update/destroy GroundingShadow components.
+  case createOrUpdateVisionOsgroundingShadows = 1797
+  case destroyVisionOsgroundingShadows = 1798
+  ///  Create/update/destroy Billboard components.
+  case createOrUpdateVisionOsbillboards = 1799
+  case destroyVisionOsbillboards = 1800
   ///  Sets the names of the shader global properties.
   case setShaderGlobalPropertyMap = 1801
   ///  Sets the values of the shader global properties.
@@ -2611,17 +2552,17 @@ internal enum Unity_PolySpatial_Internals_PolySpatialCommand: Int32, Flatbuffers
   ///  Reports the connection state of a device back to a host.
   ///  This is a host specific event and should not be broadcast
   ///  to all clients.
-  case inputSystemDeviceConnectedEvent = 2049
+  case reportInputSystemDeviceConnection = 2049
   ///  Reports data from the Unity Remote system so that
   ///  a connected host can enable/disable features based on
   ///  the user requests from the sim.
-  case remoteEditorInputCommand = 2050
+  case forwardUnityRemoteMessage = 2050
   /// --- Placeholder Category for XR commands to keep app/host categories in sync ---
   case xrcommandCategory = 2304
   ///  XRPlaneSubsystem Start
-  case xrplaneSubsystemStart = 2305
+  case startXrplaneSubsystem = 2305
   ///  XRPlaneSubsystem Stop
-  case xrplaneSubsystemStop = 2306
+  case stopXrplaneSubsystem = 2306
   ///  Create a RuntimeReferenceImageLibrary for an XRImageTrackingSubsystem
   case createOrUpdateReferenceImageLibrary = 2307
   ///  Sends one image to add into an XRImageTrackingSubsystem using ScheduleAddImageJob
@@ -2637,9 +2578,9 @@ internal enum Unity_PolySpatial_Internals_PolySpatialCommand: Int32, Flatbuffers
   case playtestCommandCategory = 3072
   ///  Reports the playtest session's state to hosts.
   ///  Payload is PlaytestStatusData.
-  case playtestStatus = 3073
+  case playtestReportStatus = 3073
 
-  internal static var max: Unity_PolySpatial_Internals_PolySpatialCommand { return .playtestStatus }
+  internal static var max: Unity_PolySpatial_Internals_PolySpatialCommand { return .playtestReportStatus }
   internal static var min: Unity_PolySpatial_Internals_PolySpatialCommand { return .invalid }
 }
 
@@ -2654,8 +2595,7 @@ internal enum Unity_PolySpatial_Internals_PolySpatialHostCommand: Int32, Flatbuf
   /// --- Category for system commands sent from host to app ---
   case systemCommandCategory = 65792
   ///  Send an async response to a command; args are guid, the original command, and response data
-  ///  Must be command 01! (must be equal to PolySpatialCommand.AsyncResponse)
-  case asyncResponse = 65793
+  case completeAsyncRequest = 65793
   ///  Asks the host to log a message.
   case logMessage = 65794
   ///  Asks the host to log a message, and decorate it with information the client doesn't have access to.
@@ -2665,15 +2605,15 @@ internal enum Unity_PolySpatial_Internals_PolySpatialHostCommand: Int32, Flatbuf
   case ping = 65796
   case setConsoleLogMessageEnabled = 65797
   ///  Responds to a state verification request.
-  case stateVerificationResult = 65798
+  case reportStateVerificationResult = 65798
   ///  Adds an ICE candidate for WebRTC communication.
   case addRtcIceCandidate = 65799
   ///  Sets a remote session description for WebRTC communication.
   case setRtcRemoteDescription = 65800
-  case echoConsoleLogMessage = 65801
+  case echoConsoleLogMessages = 65801
   ///  Create a new property bag off of the specified schema.
   ///  Send/Receive schema through SchemaHandler.
-  case createGenericSerializationSchema = 65802
+  case createGenericSerializationSchemas = 65802
   ///  Contains a serialized perf marker table to write to logging.
   case logPerfMark = 65803
   /// --- Category for lifecycle commands sent from host to app ---
@@ -2694,7 +2634,7 @@ internal enum Unity_PolySpatial_Internals_PolySpatialHostCommand: Int32, Flatbuf
   ///  (see PolySpatialEnvironmentCapabilities.FrameLock).
   ///  Sent by the UGC host after it has sampled input and sent it to Unity.
   ///  Unity unblocks and proceeds with its frame upon receiving this.
-  case inputReady = 66055
+  case reportInputReady = 66055
   ///  Sent by the host when it starts or stops waiting on the user (for example a permission prompt or OS dialog).
   ///  While paused, the host does not acknowledge frames, so the app should not wait for it to synchronize.
   ///  Argument is a PolySpatialHostPausedData.
@@ -2702,7 +2642,7 @@ internal enum Unity_PolySpatial_Internals_PolySpatialHostCommand: Int32, Flatbuf
   /// --- Category for asset commands sent from host to app ---
   case assetCommandCategory = 66304
   ///  Host command -- sends back information about whether a native texture upload succeeded or not
-  case textureUploadResult = 66305
+  case reportTextureUploadResult = 66305
   ///  Sent when a connection is created, contains the keys of the Host's asset cache
   case syncAssetCacheKeys = 66306
   ///  Sent when a Host wants to remove entries from its asset cache. Entries must be removed on the app-side
@@ -2718,15 +2658,13 @@ internal enum Unity_PolySpatial_Internals_PolySpatialHostCommand: Int32, Flatbuf
   case updateVideoAssetStatus = 66817
   /// --- Category for camera commands sent from host to app ---
   case cameraCommandCategory = 67072
-  ///  Receive a screenshot result
-  case screenshotResult = 67073
   ///  Provide the state of a window for a volume camera. Argument is a PolySpatialWindowState
-  case updateWindowState = 67074
+  case updateWindowState = 67073
   ///  Provide the immersion amount for ImmersiveSpace when its ImmersionStyle is Progressive
   ///  Argument is a Double representing the immersion amount as a percentage in the range [0 - 1]
-  case updateImmersionAmount = 67075
+  case updateImmersionAmount = 67074
   ///  Provide the viewpoint that a user is viewing a volume from.
-  case updateVolumeViewpoint = 67076
+  case updateVolumeViewpoint = 67075
   /// --- Category for graphics commands sent from host to app ---
   case graphicsCommandCategory = 67328
   ///  Instructs the simulation to switch its streaming mode.
@@ -2735,16 +2673,16 @@ internal enum Unity_PolySpatial_Internals_PolySpatialHostCommand: Int32, Flatbuf
   /// --- Category for input commands sent from host to app ---
   case inputCommandCategory = 67584
   ///  Report an input event to the host.
-  case inputEvent = 67585
+  case reportInputEvents = 67585
   ///  Report a Unity Input System Event
-  case rawInputEvent = 67586
+  case reportRawInputEvent = 67586
   ///  Sent on initial connect to inform the app the screen information for
   ///  this host.
   case configureHostDisplay = 67587
   ///  Input System device event
-  case inputDeviceEvent = 67588
+  case reportInputDeviceEvent = 67588
   ///  Input data in the format used for Unity Remote.
-  case remoteInputData = 67589
+  case forwardUnityRemoteInput = 67589
   /// --- Category for XR commands sent from host to app ---
   case xrcommandCategory = 67840
   ///  Host sending the current set of all ARPlanes to a Client and signaling to turn on the ARPlane system
@@ -2752,15 +2690,15 @@ internal enum Unity_PolySpatial_Internals_PolySpatialHostCommand: Int32, Flatbuf
   ///  Host will use this event to send ARPlane Add/Update/Remove delta events to the Client.
   case updateArplanes = 67842
   ///  Host will use this event to send ARTrackedImage Add/Update/Remove delta events to the Client.
-  case updateArtrackedImage = 67843
+  case updateArtrackedImages = 67843
   ///  Host will use this to send hand tracking events to the Client
-  case onXrhandTrackingEvent = 67844
+  case reportXrhandTrackingEvent = 67844
   ///  Host will use this to send current Joint Pose and position info to the Client of each tracked hand
   case setXrhandData = 67845
   ///  Updates the layout of hand joints form the host XRHandSubsystem provider
   case updateHandLayout = 67846
   ///  Send an ARMesh with MeshIDs
-  case sendXrmeshData = 67847
+  case updateXrmeshData = 67847
   ///  Sets the configuration of the XR display.
   case setXrdisplayData = 67848
   /// --- Category for audio commands sent from host to app ---
@@ -2768,16 +2706,16 @@ internal enum Unity_PolySpatial_Internals_PolySpatialHostCommand: Int32, Flatbuf
   /// --- Category for player commands sent from host to app ---
   case playerCommandCategory = 68352
   ///  Report when a new player is added to the simulation by the host.
-  case playerAdded = 68353
+  case addPlayer = 68353
   ///  Report when a player is updated in the simulation by the host.
-  case playerUpdated = 68354
+  case updatePlayer = 68354
   ///  Report updates to the player camera pose.
-  case playerCameraUpdated = 68355
+  case updatePlayerCamera = 68355
   ///  Report when a player is removed from the simulation by the host.
-  case playerRemoved = 68356
-  case playerMouse = 68357
-  case playerKeyboard = 68358
-  case playerTick = 68359
+  case removePlayer = 68356
+  case reportPlayerMouseInput = 68357
+  case reportPlayerKeyInput = 68358
+  case reportPlayerTick = 68359
   case updateCharacter = 68360
   /// --- Category for playtest commands sent from host to app ---
   case playtestCommandCategory = 68608
@@ -6299,6 +6237,52 @@ internal struct Unity_PolySpatial_Internals_PolySpatialAnimationLayerMixerAvatar
   internal var byteCount: Int32 { return _accessor.readBuffer(of: Int32.self, at: 4) }
 }
 
+internal struct Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState: NativeStruct, FlatbuffersVectorInitializable, Verifiable, FlatbuffersInitializable {
+
+  static func validateVersion() { FlatBuffersVersion_25_12_19() }
+
+  private var _volume: Float32
+  private var _stereoPan: Float32
+  private var _spatialBlend: Float32
+
+  internal init(_ bb: ByteBuffer, o: Int32) {
+    self = bb.read(def: Self.self, position: Int(o))
+  }
+
+  internal init(volume: Float32, stereoPan: Float32, spatialBlend: Float32) {
+    _volume = volume
+    _stereoPan = stereoPan
+    _spatialBlend = spatialBlend
+  }
+
+  internal init() {
+    _volume = 0.0
+    _stereoPan = 0.0
+    _spatialBlend = 0.0
+  }
+
+  internal var volume: Float32 { _volume }
+  internal var stereoPan: Float32 { _stereoPan }
+  internal var spatialBlend: Float32 { _spatialBlend }
+
+  internal static func verify<T>(_ verifier: inout Verifier, at position: Int, of type: T.Type) throws where T: Verifiable {
+    try verifier.inBuffer(position: position, of: Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState.self)
+  }
+}
+
+internal struct Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState_Mutable: FlatBufferStruct, FlatbuffersVectorInitializable {
+
+  static func validateVersion() { FlatBuffersVersion_25_12_19() }
+  internal var __buffer: ByteBuffer! { return _accessor.bb }
+  private var _accessor: Struct
+
+  internal init(_ bb: ByteBuffer, o: Int32) { _accessor = Struct(bb: bb, position: o) }
+
+  internal var volume: Float32 { return _accessor.readBuffer(of: Float32.self, at: 0) }
+  internal var stereoPan: Float32 { return _accessor.readBuffer(of: Float32.self, at: 4) }
+  internal var spatialBlend: Float32 { return _accessor.readBuffer(of: Float32.self, at: 8) }
+}
+
 ///  Describes one output of the graph.
 internal struct Unity_PolySpatial_Internals_PolySpatialPlayableOutput: NativeStruct, FlatbuffersVectorInitializable, Verifiable, FlatbuffersInitializable {
 
@@ -6310,7 +6294,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableOutput: NativeStr
   ///  Output port index of source playable.
   private var _sourceOutputPort: Int32
   private var padding0__: UInt32 = 0
-  ///  GameObject of the Animator this output drives.
+  ///  GameObject of the Animator or AudioSource this output drives; None for an unbound audio output.
   private var _targetId: Unity_PolySpatial_Internals_PolySpatialEntityID
 
   internal init(_ bb: ByteBuffer, o: Int32) {
@@ -6336,7 +6320,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableOutput: NativeStr
   internal var sourcePlayableIndex: Int32 { _sourcePlayableIndex }
   ///  Output port index of source playable.
   internal var sourceOutputPort: Int32 { _sourceOutputPort }
-  ///  GameObject of the Animator this output drives.
+  ///  GameObject of the Animator or AudioSource this output drives; None for an unbound audio output.
   internal var targetId: Unity_PolySpatial_Internals_PolySpatialEntityID { _targetId }
 
   internal static func verify<T>(_ verifier: inout Verifier, at position: Int, of type: T.Type) throws where T: Verifiable {
@@ -6920,6 +6904,56 @@ internal struct Unity_PolySpatial_Internals_PolySpatialColliderData_Mutable: Fla
   internal var layerMask: UInt32 { return _accessor.readBuffer(of: UInt32.self, at: 68) }
 }
 
+///  Equivalent to UnityEngine.Rendering.VolumeSceneObjectReference.
+internal struct Unity_PolySpatial_Internals_PolySpatialVolumeSceneObjectReference: NativeStruct, FlatbuffersVectorInitializable, Verifiable, FlatbuffersInitializable {
+
+  static func validateVersion() { FlatBuffersVersion_25_12_19() }
+
+  ///  Whether or not the value is overridden.
+  private var _overrideState: Bool
+  private var padding0__: UInt8 = 0
+  private var padding1__: UInt16 = 0
+  private var padding2__: UInt32 = 0
+  ///  The override value (GameObject reference).  Can be invalid to override with null.
+  private var _value: Unity_PolySpatial_Internals_PolySpatialEntityID
+
+  internal init(_ bb: ByteBuffer, o: Int32) {
+    self = bb.read(def: Self.self, position: Int(o))
+  }
+
+  internal init(overrideState: Bool, value: Unity_PolySpatial_Internals_PolySpatialEntityID) {
+    _overrideState = overrideState
+    _value = value
+  }
+
+  internal init() {
+    _overrideState = false
+    _value = Unity_PolySpatial_Internals_PolySpatialEntityID()
+  }
+
+  ///  Whether or not the value is overridden.
+  internal var overrideState: Bool { _overrideState }
+  ///  The override value (GameObject reference).  Can be invalid to override with null.
+  internal var value: Unity_PolySpatial_Internals_PolySpatialEntityID { _value }
+
+  internal static func verify<T>(_ verifier: inout Verifier, at position: Int, of type: T.Type) throws where T: Verifiable {
+    try verifier.inBuffer(position: position, of: Unity_PolySpatial_Internals_PolySpatialVolumeSceneObjectReference.self)
+  }
+}
+
+///  Equivalent to UnityEngine.Rendering.VolumeSceneObjectReference.
+internal struct Unity_PolySpatial_Internals_PolySpatialVolumeSceneObjectReference_Mutable: FlatBufferStruct, FlatbuffersVectorInitializable {
+
+  static func validateVersion() { FlatBuffersVersion_25_12_19() }
+  internal var __buffer: ByteBuffer! { return _accessor.bb }
+  private var _accessor: Struct
+
+  internal init(_ bb: ByteBuffer, o: Int32) { _accessor = Struct(bb: bb, position: o) }
+
+  internal var overrideState: Bool { return _accessor.readBuffer(of: Bool.self, at: 0) }
+  internal var value: Unity_PolySpatial_Internals_PolySpatialEntityID_Mutable { return Unity_PolySpatial_Internals_PolySpatialEntityID_Mutable(_accessor.bb, o: _accessor.position + 8) }
+}
+
 ///  Represents the state of a single UnityEngine.Rendering.Volume component.
 internal struct Unity_PolySpatial_Internals_PolySpatialRenderingVolumeData: NativeStruct, FlatbuffersVectorInitializable, Verifiable, FlatbuffersInitializable {
 
@@ -6939,18 +6973,21 @@ internal struct Unity_PolySpatial_Internals_PolySpatialRenderingVolumeData: Nati
   private var _priority: Float32
   ///  The asset ID of the volume profile to use for the volume.
   private var _profileAssetId: Unity_PolySpatial_Internals_PolySpatialAssetID
+  ///  The scene object reference (for Surface Cache GI Focus Target).
+  private var _sceneObjectReference: Unity_PolySpatial_Internals_PolySpatialVolumeSceneObjectReference
 
   internal init(_ bb: ByteBuffer, o: Int32) {
     self = bb.read(def: Self.self, position: Int(o))
   }
 
-  internal init(componentId: Unity_PolySpatial_Internals_PolySpatialComponentID, isGlobal: Bool, blendDistance: Float32, weight: Float32, priority: Float32, profileAssetId: Unity_PolySpatial_Internals_PolySpatialAssetID) {
+  internal init(componentId: Unity_PolySpatial_Internals_PolySpatialComponentID, isGlobal: Bool, blendDistance: Float32, weight: Float32, priority: Float32, profileAssetId: Unity_PolySpatial_Internals_PolySpatialAssetID, sceneObjectReference: Unity_PolySpatial_Internals_PolySpatialVolumeSceneObjectReference) {
     _componentId = componentId
     _isGlobal = isGlobal
     _blendDistance = blendDistance
     _weight = weight
     _priority = priority
     _profileAssetId = profileAssetId
+    _sceneObjectReference = sceneObjectReference
   }
 
   internal init() {
@@ -6960,6 +6997,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialRenderingVolumeData: Nati
     _weight = 0.0
     _priority = 0.0
     _profileAssetId = Unity_PolySpatial_Internals_PolySpatialAssetID()
+    _sceneObjectReference = Unity_PolySpatial_Internals_PolySpatialVolumeSceneObjectReference()
   }
 
   ///  The instance ID of the original component.
@@ -6974,6 +7012,8 @@ internal struct Unity_PolySpatial_Internals_PolySpatialRenderingVolumeData: Nati
   internal var priority: Float32 { _priority }
   ///  The asset ID of the volume profile to use for the volume.
   internal var profileAssetId: Unity_PolySpatial_Internals_PolySpatialAssetID { _profileAssetId }
+  ///  The scene object reference (for Surface Cache GI Focus Target).
+  internal var sceneObjectReference: Unity_PolySpatial_Internals_PolySpatialVolumeSceneObjectReference { _sceneObjectReference }
 
   internal static func verify<T>(_ verifier: inout Verifier, at position: Int, of type: T.Type) throws where T: Verifiable {
     try verifier.inBuffer(position: position, of: Unity_PolySpatial_Internals_PolySpatialRenderingVolumeData.self)
@@ -6995,6 +7035,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialRenderingVolumeData_Mutab
   internal var weight: Float32 { return _accessor.readBuffer(of: Float32.self, at: 16) }
   internal var priority: Float32 { return _accessor.readBuffer(of: Float32.self, at: 20) }
   internal var profileAssetId: Unity_PolySpatial_Internals_PolySpatialAssetID_Mutable { return Unity_PolySpatial_Internals_PolySpatialAssetID_Mutable(_accessor.bb, o: _accessor.position + 24) }
+  internal var sceneObjectReference: Unity_PolySpatial_Internals_PolySpatialVolumeSceneObjectReference_Mutable { return Unity_PolySpatial_Internals_PolySpatialVolumeSceneObjectReference_Mutable(_accessor.bb, o: _accessor.position + 48) }
 }
 
 ///  Contains the StreamingMode being sent to the simulation from the host to change to.
@@ -10039,11 +10080,11 @@ internal struct Unity_PolySpatial_Internals_PolySpatialEnvironmentCapabilities: 
   ///  The generic serialization wire-format version (GenericSerializationFormat.Version) of the sender.
   ///  The receiver disables genericSerialization when this does not match its own version.
   internal var genericSerializationFormatVersion: Int32 { let o = _accessor.offset(VTOFFSET.genericSerializationFormatVersion.v); return o == 0 ? 0 : _accessor.readBuffer(of: Int32.self, at: o) }
-  ///  When Supported, the host and app use a ReadyForInput / InputReady handshake
+  ///  When Supported, the host and app use a ReportReadyForInput / ReportInputReady handshake
   ///  to frame-lock both engines. This ensures input is exactly one frame fresh and
   ///  eliminates the variable latency of unsynchronised ticking. Currently only the
   ///  UGC host (running on localhost) advertises this capability.
-  ///  See ReadyForInput and InputReady commands.
+  ///  See ReportReadyForInput and ReportInputReady commands.
   internal var frameLock: Unity_PolySpatial_Internals_CapabilityStatus { let o = _accessor.offset(VTOFFSET.frameLock.v); return o == 0 ? .unsupported : Unity_PolySpatial_Internals_CapabilityStatus(rawValue: _accessor.readBuffer(of: Int8.self, at: o)) ?? .unsupported }
   ///  Let's us know if the host supports Unity Remote protocol.
   internal var unityRemote: Unity_PolySpatial_Internals_CapabilityStatus { let o = _accessor.offset(VTOFFSET.unityRemote.v); return o == 0 ? .unsupported : Unity_PolySpatial_Internals_CapabilityStatus(rawValue: _accessor.readBuffer(of: Int8.self, at: o)) ?? .unsupported }
@@ -10488,98 +10529,6 @@ internal struct Unity_PolySpatial_Internals_PolySpatialUniversalCameraData: Flat
     try _v.visit(field: VTOFFSET.renderType.p, fieldName: "renderType", required: false, type: Unity_PolySpatial_Internals_PolySpatialCameraRenderType.self)
     try _v.visit(field: VTOFFSET.cameraStack.p, fieldName: "cameraStack", required: false, type: ForwardOffset<Vector<Unity_PolySpatial_Internals_PolySpatialEntityID, Unity_PolySpatial_Internals_PolySpatialEntityID>>.self)
     try _v.visit(field: VTOFFSET.rendererFeatures.p, fieldName: "rendererFeatures", required: true, type: ForwardOffset<Vector<ForwardOffset<Unity_PolySpatial_Internals_PolySpatialRendererFeatureData>, Unity_PolySpatial_Internals_PolySpatialRendererFeatureData>>.self)
-    _v.finish()
-  }
-}
-
-internal struct Unity_PolySpatial_Internals_PolySpatialScreenshotRequest: FlatBufferTable, FlatbuffersVectorInitializable, Verifiable {
-
-  static func validateVersion() { FlatBuffersVersion_25_12_19() }
-  internal var __buffer: ByteBuffer! { return _accessor.bb }
-  private var _accessor: Table
-
-  private init(_ t: Table) { _accessor = t }
-  internal init(_ bb: ByteBuffer, o: Int32) { _accessor = Table(bb: bb, position: o) }
-
-  private enum VTOFFSET: VOffset {
-    case id = 4
-    case camera = 6
-    case resolution = 8
-    var v: Int32 { Int32(self.rawValue) }
-    var p: VOffset { self.rawValue }
-  }
-
-  internal var id: Unity_PolySpatial_Internals_PolySpatialAssetID? { let o = _accessor.offset(VTOFFSET.id.v); return o == 0 ? nil : _accessor.readBuffer(of: Unity_PolySpatial_Internals_PolySpatialAssetID.self, at: o) }
-  internal var mutableId: Unity_PolySpatial_Internals_PolySpatialAssetID_Mutable? { let o = _accessor.offset(VTOFFSET.id.v); return o == 0 ? nil : Unity_PolySpatial_Internals_PolySpatialAssetID_Mutable(_accessor.bb, o: o + _accessor.position) }
-  internal var camera: Unity_PolySpatial_Internals_PolySpatialCameraData? { let o = _accessor.offset(VTOFFSET.camera.v); return o == 0 ? nil : Unity_PolySpatial_Internals_PolySpatialCameraData(_accessor.bb, o: _accessor.indirect(o + _accessor.position)) }
-  internal var resolution: UnityEngine_Vector2? { let o = _accessor.offset(VTOFFSET.resolution.v); return o == 0 ? nil : _accessor.readBuffer(of: UnityEngine_Vector2.self, at: o) }
-  internal var mutableResolution: UnityEngine_Vector2_Mutable? { let o = _accessor.offset(VTOFFSET.resolution.v); return o == 0 ? nil : UnityEngine_Vector2_Mutable(_accessor.bb, o: o + _accessor.position) }
-  internal static func startPolySpatialScreenshotRequest(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 3) }
-  internal static func add(id: Unity_PolySpatial_Internals_PolySpatialAssetID?, _ fbb: inout FlatBufferBuilder) { guard let id = id else { return }; fbb.create(struct: id, position: VTOFFSET.id.p) }
-  internal static func add(camera: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: camera, at: VTOFFSET.camera.p) }
-  internal static func add(resolution: UnityEngine_Vector2?, _ fbb: inout FlatBufferBuilder) { guard let resolution = resolution else { return }; fbb.create(struct: resolution, position: VTOFFSET.resolution.p) }
-  internal static func endPolySpatialScreenshotRequest(_ fbb: inout FlatBufferBuilder, start: UOffset) -> Offset { let end = Offset(offset: fbb.endTable(at: start)); return end }
-  internal static func createPolySpatialScreenshotRequest(
-    _ fbb: inout FlatBufferBuilder,
-    id: Unity_PolySpatial_Internals_PolySpatialAssetID? = nil,
-    cameraOffset camera: Offset = Offset(),
-    resolution: UnityEngine_Vector2? = nil
-  ) -> Offset {
-    let __start = Unity_PolySpatial_Internals_PolySpatialScreenshotRequest.startPolySpatialScreenshotRequest(&fbb)
-    Unity_PolySpatial_Internals_PolySpatialScreenshotRequest.add(id: id, &fbb)
-    Unity_PolySpatial_Internals_PolySpatialScreenshotRequest.add(camera: camera, &fbb)
-    Unity_PolySpatial_Internals_PolySpatialScreenshotRequest.add(resolution: resolution, &fbb)
-    return Unity_PolySpatial_Internals_PolySpatialScreenshotRequest.endPolySpatialScreenshotRequest(&fbb, start: __start)
-  }
-
-  internal static func verify<T>(_ verifier: inout Verifier, at position: Int, of type: T.Type) throws where T: Verifiable {
-    var _v = try verifier.visitTable(at: position)
-    try _v.visit(field: VTOFFSET.id.p, fieldName: "id", required: false, type: Unity_PolySpatial_Internals_PolySpatialAssetID.self)
-    try _v.visit(field: VTOFFSET.camera.p, fieldName: "camera", required: false, type: ForwardOffset<Unity_PolySpatial_Internals_PolySpatialCameraData>.self)
-    try _v.visit(field: VTOFFSET.resolution.p, fieldName: "resolution", required: false, type: UnityEngine_Vector2.self)
-    _v.finish()
-  }
-}
-
-internal struct Unity_PolySpatial_Internals_PolySpatialScreenshotResult: FlatBufferTable, FlatbuffersVectorInitializable, Verifiable {
-
-  static func validateVersion() { FlatBuffersVersion_25_12_19() }
-  internal var __buffer: ByteBuffer! { return _accessor.bb }
-  private var _accessor: Table
-
-  private init(_ t: Table) { _accessor = t }
-  internal init(_ bb: ByteBuffer, o: Int32) { _accessor = Table(bb: bb, position: o) }
-
-  private enum VTOFFSET: VOffset {
-    case id = 4
-    case data = 6
-    var v: Int32 { Int32(self.rawValue) }
-    var p: VOffset { self.rawValue }
-  }
-
-  internal var id: Unity_PolySpatial_Internals_PolySpatialAssetID? { let o = _accessor.offset(VTOFFSET.id.v); return o == 0 ? nil : _accessor.readBuffer(of: Unity_PolySpatial_Internals_PolySpatialAssetID.self, at: o) }
-  internal var mutableId: Unity_PolySpatial_Internals_PolySpatialAssetID_Mutable? { let o = _accessor.offset(VTOFFSET.id.v); return o == 0 ? nil : Unity_PolySpatial_Internals_PolySpatialAssetID_Mutable(_accessor.bb, o: o + _accessor.position) }
-  internal var data: FlatbufferVector<UInt8> { return _accessor.vector(at: VTOFFSET.data.v, byteSize: 1) }
-  internal func withUnsafePointerToData<T>(_ body: (UnsafeRawBufferPointer, Int) throws -> T) rethrows -> T? { return try _accessor.withUnsafePointerToSlice(at: VTOFFSET.data.v, body: body) }
-  internal static func startPolySpatialScreenshotResult(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 2) }
-  internal static func add(id: Unity_PolySpatial_Internals_PolySpatialAssetID?, _ fbb: inout FlatBufferBuilder) { guard let id = id else { return }; fbb.create(struct: id, position: VTOFFSET.id.p) }
-  internal static func addVectorOf(data: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: data, at: VTOFFSET.data.p) }
-  internal static func endPolySpatialScreenshotResult(_ fbb: inout FlatBufferBuilder, start: UOffset) -> Offset { let end = Offset(offset: fbb.endTable(at: start)); return end }
-  internal static func createPolySpatialScreenshotResult(
-    _ fbb: inout FlatBufferBuilder,
-    id: Unity_PolySpatial_Internals_PolySpatialAssetID? = nil,
-    dataVectorOffset data: Offset = Offset()
-  ) -> Offset {
-    let __start = Unity_PolySpatial_Internals_PolySpatialScreenshotResult.startPolySpatialScreenshotResult(&fbb)
-    Unity_PolySpatial_Internals_PolySpatialScreenshotResult.add(id: id, &fbb)
-    Unity_PolySpatial_Internals_PolySpatialScreenshotResult.addVectorOf(data: data, &fbb)
-    return Unity_PolySpatial_Internals_PolySpatialScreenshotResult.endPolySpatialScreenshotResult(&fbb, start: __start)
-  }
-
-  internal static func verify<T>(_ verifier: inout Verifier, at position: Int, of type: T.Type) throws where T: Verifiable {
-    var _v = try verifier.visitTable(at: position)
-    try _v.visit(field: VTOFFSET.id.p, fieldName: "id", required: false, type: Unity_PolySpatial_Internals_PolySpatialAssetID.self)
-    try _v.visit(field: VTOFFSET.data.p, fieldName: "data", required: false, type: ForwardOffset<Vector<UInt8, UInt8>>.self)
     _v.finish()
   }
 }
@@ -11162,54 +11111,6 @@ internal struct Unity_PolySpatial_Internals_PolySpatialTextureData: FlatBufferTa
     try _v.visit(field: VTOFFSET.depthStencilFormat.p, fieldName: "depthStencilFormat", required: false, type: UInt32.self)
     try _v.visit(field: VTOFFSET.mips.p, fieldName: "mips", required: false, type: ForwardOffset<Vector<Unity_PolySpatial_Internals_PolySpatialTextureMipData, Unity_PolySpatial_Internals_PolySpatialTextureMipData>>.self)
     try _v.visit(field: VTOFFSET.dirtyRegions.p, fieldName: "dirtyRegions", required: false, type: ForwardOffset<Vector<Unity_PolySpatial_Internals_PolySpatialTextureRegion, Unity_PolySpatial_Internals_PolySpatialTextureRegion>>.self)
-    _v.finish()
-  }
-}
-
-internal struct Unity_PolySpatial_Internals_PolySpatialBufferData: FlatBufferTable, FlatbuffersVectorInitializable, Verifiable {
-
-  static func validateVersion() { FlatBuffersVersion_25_12_19() }
-  internal var __buffer: ByteBuffer! { return _accessor.bb }
-  private var _accessor: Table
-
-  private init(_ t: Table) { _accessor = t }
-  internal init(_ bb: ByteBuffer, o: Int32) { _accessor = Table(bb: bb, position: o) }
-
-  private enum VTOFFSET: VOffset {
-    case encoding = 4
-    case description = 6
-    case buffer = 8
-    var v: Int32 { Int32(self.rawValue) }
-    var p: VOffset { self.rawValue }
-  }
-
-  internal var encoding: Unity_PolySpatial_Internals_PolySpatialEncoding { let o = _accessor.offset(VTOFFSET.encoding.v); return o == 0 ? .binary : Unity_PolySpatial_Internals_PolySpatialEncoding(rawValue: _accessor.readBuffer(of: Int32.self, at: o)) ?? .binary }
-  internal var description: Unity_PolySpatial_Internals_PolySpatialBufferDescription { let o = _accessor.offset(VTOFFSET.description.v); return o == 0 ? .materialX : Unity_PolySpatial_Internals_PolySpatialBufferDescription(rawValue: _accessor.readBuffer(of: Int32.self, at: o)) ?? .materialX }
-  internal var buffer: FlatbufferVector<UInt8> { return _accessor.vector(at: VTOFFSET.buffer.v, byteSize: 1) }
-  internal func withUnsafePointerToBuffer<T>(_ body: (UnsafeRawBufferPointer, Int) throws -> T) rethrows -> T? { return try _accessor.withUnsafePointerToSlice(at: VTOFFSET.buffer.v, body: body) }
-  internal static func startPolySpatialBufferData(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 3) }
-  internal static func add(encoding: Unity_PolySpatial_Internals_PolySpatialEncoding, _ fbb: inout FlatBufferBuilder) { fbb.add(element: encoding.rawValue, def: 0, at: VTOFFSET.encoding.p) }
-  internal static func add(description: Unity_PolySpatial_Internals_PolySpatialBufferDescription, _ fbb: inout FlatBufferBuilder) { fbb.add(element: description.rawValue, def: 0, at: VTOFFSET.description.p) }
-  internal static func addVectorOf(buffer: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: buffer, at: VTOFFSET.buffer.p) }
-  internal static func endPolySpatialBufferData(_ fbb: inout FlatBufferBuilder, start: UOffset) -> Offset { let end = Offset(offset: fbb.endTable(at: start)); return end }
-  internal static func createPolySpatialBufferData(
-    _ fbb: inout FlatBufferBuilder,
-    encoding: Unity_PolySpatial_Internals_PolySpatialEncoding = .binary,
-    description: Unity_PolySpatial_Internals_PolySpatialBufferDescription = .materialX,
-    bufferVectorOffset buffer: Offset = Offset()
-  ) -> Offset {
-    let __start = Unity_PolySpatial_Internals_PolySpatialBufferData.startPolySpatialBufferData(&fbb)
-    Unity_PolySpatial_Internals_PolySpatialBufferData.add(encoding: encoding, &fbb)
-    Unity_PolySpatial_Internals_PolySpatialBufferData.add(description: description, &fbb)
-    Unity_PolySpatial_Internals_PolySpatialBufferData.addVectorOf(buffer: buffer, &fbb)
-    return Unity_PolySpatial_Internals_PolySpatialBufferData.endPolySpatialBufferData(&fbb, start: __start)
-  }
-
-  internal static func verify<T>(_ verifier: inout Verifier, at position: Int, of type: T.Type) throws where T: Verifiable {
-    var _v = try verifier.visitTable(at: position)
-    try _v.visit(field: VTOFFSET.encoding.p, fieldName: "encoding", required: false, type: Unity_PolySpatial_Internals_PolySpatialEncoding.self)
-    try _v.visit(field: VTOFFSET.description.p, fieldName: "description", required: false, type: Unity_PolySpatial_Internals_PolySpatialBufferDescription.self)
-    try _v.visit(field: VTOFFSET.buffer.p, fieldName: "buffer", required: false, type: ForwardOffset<Vector<UInt8, UInt8>>.self)
     _v.finish()
   }
 }
@@ -11995,6 +11896,8 @@ internal struct Unity_PolySpatial_Internals_PolySpatialAnimatorData: FlatBufferT
     case cullingMode = 14
     case rebindCount = 16
     case hasTransformHierarchy = 18
+    case enabled = 20
+    case keepStateOnDisable = 22
     var v: Int32 { Int32(self.rawValue) }
     var p: VOffset { self.rawValue }
   }
@@ -12009,7 +11912,9 @@ internal struct Unity_PolySpatial_Internals_PolySpatialAnimatorData: FlatBufferT
   internal var cullingMode: Unity_PolySpatial_Internals_PolySpatialAnimatorCullingMode { let o = _accessor.offset(VTOFFSET.cullingMode.v); return o == 0 ? .alwaysUpdate : Unity_PolySpatial_Internals_PolySpatialAnimatorCullingMode(rawValue: _accessor.readBuffer(of: Int32.self, at: o)) ?? .alwaysUpdate }
   internal var rebindCount: UInt32 { let o = _accessor.offset(VTOFFSET.rebindCount.v); return o == 0 ? 0 : _accessor.readBuffer(of: UInt32.self, at: o) }
   internal var hasTransformHierarchy: Bool { let o = _accessor.offset(VTOFFSET.hasTransformHierarchy.v); return o == 0 ? true : _accessor.readBuffer(of: Bool.self, at: o) }
-  internal static func startPolySpatialAnimatorData(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 8) }
+  internal var enabled: Bool { let o = _accessor.offset(VTOFFSET.enabled.v); return o == 0 ? true : _accessor.readBuffer(of: Bool.self, at: o) }
+  internal var keepStateOnDisable: Bool { let o = _accessor.offset(VTOFFSET.keepStateOnDisable.v); return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o) }
+  internal static func startPolySpatialAnimatorData(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 10) }
   internal static func add(avatar: Unity_PolySpatial_Internals_PolySpatialAssetID?, _ fbb: inout FlatBufferBuilder) { guard let avatar = avatar else { return }; fbb.create(struct: avatar, position: VTOFFSET.avatar.p) }
   internal static func add(animatorController: Unity_PolySpatial_Internals_PolySpatialAssetID?, _ fbb: inout FlatBufferBuilder) { guard let animatorController = animatorController else { return }; fbb.create(struct: animatorController, position: VTOFFSET.animatorController.p) }
   internal static func add(applyRootMotion: Bool, _ fbb: inout FlatBufferBuilder) { fbb.add(element: applyRootMotion, def: false,
@@ -12021,6 +11926,10 @@ internal struct Unity_PolySpatial_Internals_PolySpatialAnimatorData: FlatBufferT
   internal static func add(rebindCount: UInt32, _ fbb: inout FlatBufferBuilder) { fbb.add(element: rebindCount, def: 0, at: VTOFFSET.rebindCount.p) }
   internal static func add(hasTransformHierarchy: Bool, _ fbb: inout FlatBufferBuilder) { fbb.add(element: hasTransformHierarchy, def: true,
    at: VTOFFSET.hasTransformHierarchy.p) }
+  internal static func add(enabled: Bool, _ fbb: inout FlatBufferBuilder) { fbb.add(element: enabled, def: true,
+   at: VTOFFSET.enabled.p) }
+  internal static func add(keepStateOnDisable: Bool, _ fbb: inout FlatBufferBuilder) { fbb.add(element: keepStateOnDisable, def: false,
+   at: VTOFFSET.keepStateOnDisable.p) }
   internal static func endPolySpatialAnimatorData(_ fbb: inout FlatBufferBuilder, start: UOffset) -> Offset { let end = Offset(offset: fbb.endTable(at: start)); return end }
   internal static func createPolySpatialAnimatorData(
     _ fbb: inout FlatBufferBuilder,
@@ -12031,7 +11940,9 @@ internal struct Unity_PolySpatial_Internals_PolySpatialAnimatorData: FlatBufferT
     updateMode: Unity_PolySpatial_Internals_PolySpatialAnimatorUpdateMode = .normal,
     cullingMode: Unity_PolySpatial_Internals_PolySpatialAnimatorCullingMode = .alwaysUpdate,
     rebindCount: UInt32 = 0,
-    hasTransformHierarchy: Bool = true
+    hasTransformHierarchy: Bool = true,
+    enabled: Bool = true,
+    keepStateOnDisable: Bool = false
   ) -> Offset {
     let __start = Unity_PolySpatial_Internals_PolySpatialAnimatorData.startPolySpatialAnimatorData(&fbb)
     Unity_PolySpatial_Internals_PolySpatialAnimatorData.add(avatar: avatar, &fbb)
@@ -12042,6 +11953,8 @@ internal struct Unity_PolySpatial_Internals_PolySpatialAnimatorData: FlatBufferT
     Unity_PolySpatial_Internals_PolySpatialAnimatorData.add(cullingMode: cullingMode, &fbb)
     Unity_PolySpatial_Internals_PolySpatialAnimatorData.add(rebindCount: rebindCount, &fbb)
     Unity_PolySpatial_Internals_PolySpatialAnimatorData.add(hasTransformHierarchy: hasTransformHierarchy, &fbb)
+    Unity_PolySpatial_Internals_PolySpatialAnimatorData.add(enabled: enabled, &fbb)
+    Unity_PolySpatial_Internals_PolySpatialAnimatorData.add(keepStateOnDisable: keepStateOnDisable, &fbb)
     return Unity_PolySpatial_Internals_PolySpatialAnimatorData.endPolySpatialAnimatorData(&fbb, start: __start)
   }
 
@@ -12055,6 +11968,8 @@ internal struct Unity_PolySpatial_Internals_PolySpatialAnimatorData: FlatBufferT
     try _v.visit(field: VTOFFSET.cullingMode.p, fieldName: "cullingMode", required: false, type: Unity_PolySpatial_Internals_PolySpatialAnimatorCullingMode.self)
     try _v.visit(field: VTOFFSET.rebindCount.p, fieldName: "rebindCount", required: false, type: UInt32.self)
     try _v.visit(field: VTOFFSET.hasTransformHierarchy.p, fieldName: "hasTransformHierarchy", required: false, type: Bool.self)
+    try _v.visit(field: VTOFFSET.enabled.p, fieldName: "enabled", required: false, type: Bool.self)
+    try _v.visit(field: VTOFFSET.keepStateOnDisable.p, fieldName: "keepStateOnDisable", required: false, type: Bool.self)
     _v.finish()
   }
 }
@@ -12147,6 +12062,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology: Fl
     case animationOffsets = 16
     case outputs = 18
     case topologyHash = 20
+    case audioClips = 22
     var v: Int32 { Int32(self.rawValue) }
     var p: VOffset { self.rawValue }
   }
@@ -12183,7 +12099,11 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology: Fl
   internal func withUnsafePointerToOutputs<T>(_ body: (UnsafeRawBufferPointer, Int) throws -> T) rethrows -> T? { return try _accessor.withUnsafePointerToSlice(at: VTOFFSET.outputs.v, body: body) }
   internal var topologyHash: Unity_PolySpatial_Internals_PolySpatialHash128! { let o = _accessor.offset(VTOFFSET.topologyHash.v); return _accessor.readBuffer(of: Unity_PolySpatial_Internals_PolySpatialHash128.self, at: o) }
   internal var mutableTopologyHash: Unity_PolySpatial_Internals_PolySpatialHash128_Mutable! { let o = _accessor.offset(VTOFFSET.topologyHash.v); return Unity_PolySpatial_Internals_PolySpatialHash128_Mutable(_accessor.bb, o: o + _accessor.position) }
-  internal static func startPolySpatialPlayableGraphTopology(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 9) }
+  ///  Sized based on the number of AudioClipPlayables, indexed by typedDataIndex when playableType is AudioClip.
+  internal var audioClips: FlatbufferVector<Unity_PolySpatial_Internals_PolySpatialAssetID> { return _accessor.vector(at: VTOFFSET.audioClips.v, byteSize: 24) }
+  internal var mutableAudioClips: FlatbufferVector<Unity_PolySpatial_Internals_PolySpatialAssetID_Mutable> { return _accessor.vector(at: VTOFFSET.audioClips.v, byteSize: 24) }
+  internal func withUnsafePointerToAudioClips<T>(_ body: (UnsafeRawBufferPointer, Int) throws -> T) rethrows -> T? { return try _accessor.withUnsafePointerToSlice(at: VTOFFSET.audioClips.v, body: body) }
+  internal static func startPolySpatialPlayableGraphTopology(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 10) }
   internal static func addVectorOf(playables: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: playables, at: VTOFFSET.playables.p) }
   internal static func startVectorOfPlayables(_ size: Int, in builder: inout FlatBufferBuilder) {
     builder.startVector(size * MemoryLayout<Unity_PolySpatial_Internals_PolySpatialPlayable>.size, elementSize: MemoryLayout<Unity_PolySpatial_Internals_PolySpatialPlayable>.alignment)
@@ -12211,6 +12131,10 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology: Fl
     builder.startVector(size * MemoryLayout<Unity_PolySpatial_Internals_PolySpatialPlayableOutput>.size, elementSize: MemoryLayout<Unity_PolySpatial_Internals_PolySpatialPlayableOutput>.alignment)
   }
   internal static func add(topologyHash: Unity_PolySpatial_Internals_PolySpatialHash128?, _ fbb: inout FlatBufferBuilder) { guard let topologyHash = topologyHash else { return }; fbb.create(struct: topologyHash, position: VTOFFSET.topologyHash.p) }
+  internal static func addVectorOf(audioClips: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: audioClips, at: VTOFFSET.audioClips.p) }
+  internal static func startVectorOfAudioClips(_ size: Int, in builder: inout FlatBufferBuilder) {
+    builder.startVector(size * MemoryLayout<Unity_PolySpatial_Internals_PolySpatialAssetID>.size, elementSize: MemoryLayout<Unity_PolySpatial_Internals_PolySpatialAssetID>.alignment)
+  }
   internal static func endPolySpatialPlayableGraphTopology(_ fbb: inout FlatBufferBuilder, start: UOffset) -> Offset { let end = Offset(offset: fbb.endTable(at: start)); fbb.require(table: end, fields: [20]); return end }
   internal static func createPolySpatialPlayableGraphTopology(
     _ fbb: inout FlatBufferBuilder,
@@ -12222,7 +12146,8 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology: Fl
     animationClipsVectorOffset animationClips: Offset = Offset(),
     animationOffsetsVectorOffset animationOffsets: Offset = Offset(),
     outputsVectorOffset outputs: Offset = Offset(),
-    topologyHash: Unity_PolySpatial_Internals_PolySpatialHash128
+    topologyHash: Unity_PolySpatial_Internals_PolySpatialHash128,
+    audioClipsVectorOffset audioClips: Offset = Offset()
   ) -> Offset {
     let __start = Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology.startPolySpatialPlayableGraphTopology(&fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology.addVectorOf(playables: playables, &fbb)
@@ -12234,6 +12159,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology: Fl
     Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology.addVectorOf(animationOffsets: animationOffsets, &fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology.addVectorOf(outputs: outputs, &fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology.add(topologyHash: topologyHash, &fbb)
+    Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology.addVectorOf(audioClips: audioClips, &fbb)
     return Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology.endPolySpatialPlayableGraphTopology(&fbb, start: __start)
   }
 
@@ -12248,6 +12174,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology: Fl
     try _v.visit(field: VTOFFSET.animationOffsets.p, fieldName: "animationOffsets", required: false, type: ForwardOffset<Vector<Unity_PolySpatial_Internals_PolySpatialAnimationOffsetPlayable, Unity_PolySpatial_Internals_PolySpatialAnimationOffsetPlayable>>.self)
     try _v.visit(field: VTOFFSET.outputs.p, fieldName: "outputs", required: false, type: ForwardOffset<Vector<Unity_PolySpatial_Internals_PolySpatialPlayableOutput, Unity_PolySpatial_Internals_PolySpatialPlayableOutput>>.self)
     try _v.visit(field: VTOFFSET.topologyHash.p, fieldName: "topologyHash", required: true, type: Unity_PolySpatial_Internals_PolySpatialHash128.self)
+    try _v.visit(field: VTOFFSET.audioClips.p, fieldName: "audioClips", required: false, type: ForwardOffset<Vector<Unity_PolySpatial_Internals_PolySpatialAssetID, Unity_PolySpatial_Internals_PolySpatialAssetID>>.self)
     _v.finish()
   }
 }
@@ -12271,6 +12198,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphState: FlatB
     case inputWeights = 16
     case outputWeights = 18
     case clipCycleOffsets = 20
+    case audioClipStates = 22
     var v: Int32 { Int32(self.rawValue) }
     var p: VOffset { self.rawValue }
   }
@@ -12295,7 +12223,11 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphState: FlatB
   ///  Sized by number of AnimationClipPlayable
   internal var clipCycleOffsets: FlatbufferVector<Float32> { return _accessor.vector(at: VTOFFSET.clipCycleOffsets.v, byteSize: 4) }
   internal func withUnsafePointerToClipCycleOffsets<T>(_ body: (UnsafeRawBufferPointer, Int) throws -> T) rethrows -> T? { return try _accessor.withUnsafePointerToSlice(at: VTOFFSET.clipCycleOffsets.v, body: body) }
-  internal static func startPolySpatialPlayableGraphState(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 9) }
+  ///  Sized by number of AudioClipPlayable, indexed by typedDataIndex.
+  internal var audioClipStates: FlatbufferVector<Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState> { return _accessor.vector(at: VTOFFSET.audioClipStates.v, byteSize: 12) }
+  internal var mutableAudioClipStates: FlatbufferVector<Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState_Mutable> { return _accessor.vector(at: VTOFFSET.audioClipStates.v, byteSize: 12) }
+  internal func withUnsafePointerToAudioClipStates<T>(_ body: (UnsafeRawBufferPointer, Int) throws -> T) rethrows -> T? { return try _accessor.withUnsafePointerToSlice(at: VTOFFSET.audioClipStates.v, body: body) }
+  internal static func startPolySpatialPlayableGraphState(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 10) }
   internal static func add(timeUpdateMode: Unity_PolySpatial_Internals_PolySpatialDirectorUpdateMode, _ fbb: inout FlatBufferBuilder) { fbb.add(element: timeUpdateMode.rawValue, def: 0, at: VTOFFSET.timeUpdateMode.p) }
   internal static func add(isPlaying: Bool, _ fbb: inout FlatBufferBuilder) { fbb.add(element: isPlaying, def: false,
    at: VTOFFSET.isPlaying.p) }
@@ -12307,6 +12239,10 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphState: FlatB
   internal static func addVectorOf(inputWeights: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: inputWeights, at: VTOFFSET.inputWeights.p) }
   internal static func addVectorOf(outputWeights: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: outputWeights, at: VTOFFSET.outputWeights.p) }
   internal static func addVectorOf(clipCycleOffsets: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: clipCycleOffsets, at: VTOFFSET.clipCycleOffsets.p) }
+  internal static func addVectorOf(audioClipStates: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: audioClipStates, at: VTOFFSET.audioClipStates.p) }
+  internal static func startVectorOfAudioClipStates(_ size: Int, in builder: inout FlatBufferBuilder) {
+    builder.startVector(size * MemoryLayout<Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState>.size, elementSize: MemoryLayout<Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState>.alignment)
+  }
   internal static func endPolySpatialPlayableGraphState(_ fbb: inout FlatBufferBuilder, start: UOffset) -> Offset { let end = Offset(offset: fbb.endTable(at: start)); return end }
   internal static func createPolySpatialPlayableGraphState(
     _ fbb: inout FlatBufferBuilder,
@@ -12318,7 +12254,8 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphState: FlatB
     playableSpeedVectorOffset playableSpeed: Offset = Offset(),
     inputWeightsVectorOffset inputWeights: Offset = Offset(),
     outputWeightsVectorOffset outputWeights: Offset = Offset(),
-    clipCycleOffsetsVectorOffset clipCycleOffsets: Offset = Offset()
+    clipCycleOffsetsVectorOffset clipCycleOffsets: Offset = Offset(),
+    audioClipStatesVectorOffset audioClipStates: Offset = Offset()
   ) -> Offset {
     let __start = Unity_PolySpatial_Internals_PolySpatialPlayableGraphState.startPolySpatialPlayableGraphState(&fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableGraphState.add(timeUpdateMode: timeUpdateMode, &fbb)
@@ -12330,6 +12267,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphState: FlatB
     Unity_PolySpatial_Internals_PolySpatialPlayableGraphState.addVectorOf(inputWeights: inputWeights, &fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableGraphState.addVectorOf(outputWeights: outputWeights, &fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableGraphState.addVectorOf(clipCycleOffsets: clipCycleOffsets, &fbb)
+    Unity_PolySpatial_Internals_PolySpatialPlayableGraphState.addVectorOf(audioClipStates: audioClipStates, &fbb)
     return Unity_PolySpatial_Internals_PolySpatialPlayableGraphState.endPolySpatialPlayableGraphState(&fbb, start: __start)
   }
 
@@ -12344,6 +12282,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphState: FlatB
     try _v.visit(field: VTOFFSET.inputWeights.p, fieldName: "inputWeights", required: false, type: ForwardOffset<Vector<Float32, Float32>>.self)
     try _v.visit(field: VTOFFSET.outputWeights.p, fieldName: "outputWeights", required: false, type: ForwardOffset<Vector<Float32, Float32>>.self)
     try _v.visit(field: VTOFFSET.clipCycleOffsets.p, fieldName: "clipCycleOffsets", required: false, type: ForwardOffset<Vector<Float32, Float32>>.self)
+    try _v.visit(field: VTOFFSET.audioClipStates.p, fieldName: "audioClipStates", required: false, type: ForwardOffset<Vector<Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState, Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState>>.self)
     _v.finish()
   }
 }
@@ -12401,45 +12340,54 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData: Fla
   internal init(_ bb: ByteBuffer, o: Int32) { _accessor = Table(bb: bb, position: o) }
 
   private enum VTOFFSET: VOffset {
-    case graph = 4
+    case animationGraph = 4
     case time = 6
     case duration = 8
     case extrapolationMode = 10
+    case audioGraph = 12
     var v: Int32 { Int32(self.rawValue) }
     var p: VOffset { self.rawValue }
   }
 
-  internal var graph: Unity_PolySpatial_Internals_PolySpatialPlayableGraphData! { let o = _accessor.offset(VTOFFSET.graph.v); return Unity_PolySpatial_Internals_PolySpatialPlayableGraphData(_accessor.bb, o: _accessor.indirect(o + _accessor.position)) }
+  ///  The graph's animation outputs. Absent when animation isn't replicated or the graph has none.
+  internal var animationGraph: Unity_PolySpatial_Internals_PolySpatialPlayableGraphData? { let o = _accessor.offset(VTOFFSET.animationGraph.v); return o == 0 ? nil : Unity_PolySpatial_Internals_PolySpatialPlayableGraphData(_accessor.bb, o: _accessor.indirect(o + _accessor.position)) }
   internal var time: Double { let o = _accessor.offset(VTOFFSET.time.v); return o == 0 ? 0.0 : _accessor.readBuffer(of: Double.self, at: o) }
   internal var duration: Double { let o = _accessor.offset(VTOFFSET.duration.v); return o == 0 ? 0.0 : _accessor.readBuffer(of: Double.self, at: o) }
   internal var extrapolationMode: Unity_PolySpatial_Internals_PolySpatialDirectorWrapMode { let o = _accessor.offset(VTOFFSET.extrapolationMode.v); return o == 0 ? .hold : Unity_PolySpatial_Internals_PolySpatialDirectorWrapMode(rawValue: _accessor.readBuffer(of: Int32.self, at: o)) ?? .hold }
-  internal static func startPolySpatialPlayableDirectorData(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 4) }
-  internal static func add(graph: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: graph, at: VTOFFSET.graph.p) }
+  ///  The graph's audio outputs, sent apart from animationGraph so a change to either rebuilds only its own graph.
+  ///  Absent when audio isn't replicated.
+  internal var audioGraph: Unity_PolySpatial_Internals_PolySpatialPlayableGraphData? { let o = _accessor.offset(VTOFFSET.audioGraph.v); return o == 0 ? nil : Unity_PolySpatial_Internals_PolySpatialPlayableGraphData(_accessor.bb, o: _accessor.indirect(o + _accessor.position)) }
+  internal static func startPolySpatialPlayableDirectorData(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 5) }
+  internal static func add(animationGraph: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: animationGraph, at: VTOFFSET.animationGraph.p) }
   internal static func add(time: Double, _ fbb: inout FlatBufferBuilder) { fbb.add(element: time, def: 0.0, at: VTOFFSET.time.p) }
   internal static func add(duration: Double, _ fbb: inout FlatBufferBuilder) { fbb.add(element: duration, def: 0.0, at: VTOFFSET.duration.p) }
   internal static func add(extrapolationMode: Unity_PolySpatial_Internals_PolySpatialDirectorWrapMode, _ fbb: inout FlatBufferBuilder) { fbb.add(element: extrapolationMode.rawValue, def: 0, at: VTOFFSET.extrapolationMode.p) }
-  internal static func endPolySpatialPlayableDirectorData(_ fbb: inout FlatBufferBuilder, start: UOffset) -> Offset { let end = Offset(offset: fbb.endTable(at: start)); fbb.require(table: end, fields: [4]); return end }
+  internal static func add(audioGraph: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: audioGraph, at: VTOFFSET.audioGraph.p) }
+  internal static func endPolySpatialPlayableDirectorData(_ fbb: inout FlatBufferBuilder, start: UOffset) -> Offset { let end = Offset(offset: fbb.endTable(at: start)); return end }
   internal static func createPolySpatialPlayableDirectorData(
     _ fbb: inout FlatBufferBuilder,
-    graphOffset graph: Offset,
+    animationGraphOffset animationGraph: Offset = Offset(),
     time: Double = 0.0,
     duration: Double = 0.0,
-    extrapolationMode: Unity_PolySpatial_Internals_PolySpatialDirectorWrapMode = .hold
+    extrapolationMode: Unity_PolySpatial_Internals_PolySpatialDirectorWrapMode = .hold,
+    audioGraphOffset audioGraph: Offset = Offset()
   ) -> Offset {
     let __start = Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData.startPolySpatialPlayableDirectorData(&fbb)
-    Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData.add(graph: graph, &fbb)
+    Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData.add(animationGraph: animationGraph, &fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData.add(time: time, &fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData.add(duration: duration, &fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData.add(extrapolationMode: extrapolationMode, &fbb)
+    Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData.add(audioGraph: audioGraph, &fbb)
     return Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData.endPolySpatialPlayableDirectorData(&fbb, start: __start)
   }
 
   internal static func verify<T>(_ verifier: inout Verifier, at position: Int, of type: T.Type) throws where T: Verifiable {
     var _v = try verifier.visitTable(at: position)
-    try _v.visit(field: VTOFFSET.graph.p, fieldName: "graph", required: true, type: ForwardOffset<Unity_PolySpatial_Internals_PolySpatialPlayableGraphData>.self)
+    try _v.visit(field: VTOFFSET.animationGraph.p, fieldName: "animationGraph", required: false, type: ForwardOffset<Unity_PolySpatial_Internals_PolySpatialPlayableGraphData>.self)
     try _v.visit(field: VTOFFSET.time.p, fieldName: "time", required: false, type: Double.self)
     try _v.visit(field: VTOFFSET.duration.p, fieldName: "duration", required: false, type: Double.self)
     try _v.visit(field: VTOFFSET.extrapolationMode.p, fieldName: "extrapolationMode", required: false, type: Unity_PolySpatial_Internals_PolySpatialDirectorWrapMode.self)
+    try _v.visit(field: VTOFFSET.audioGraph.p, fieldName: "audioGraph", required: false, type: ForwardOffset<Unity_PolySpatial_Internals_PolySpatialPlayableGraphData>.self)
     _v.finish()
   }
 }

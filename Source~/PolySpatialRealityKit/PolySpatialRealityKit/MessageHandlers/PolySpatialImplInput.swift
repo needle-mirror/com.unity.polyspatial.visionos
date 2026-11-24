@@ -7,7 +7,7 @@ extension PolySpatialRealityKit {
         }
         events.withUnsafeBufferPointer { buf in
             var inputType = PolySpatialInputType.pointer.rawValue
-            SendHostCommand(.inputEvent, to: connectionId, &inputType, buf)
+            SendHostCommand(.reportInputEvents, to: connectionId, &inputType, buf)
         }
     }
 }

@@ -15,7 +15,7 @@ namespace Unity.PolySpatial.Internals
     // to call when it has host commands to send back to us.
     [Preserve]
     internal class RealityKitBackend : IPolySpatialLocalBackend, IPolySpatialHostCommandDispatcher,
-        PolySpatialBackendExtraFeatures
+        IPolySpatialBackendExtraFeatures
     {
         static readonly ProfilerMarker s_HandleCommandMarker = new(Profiler.Name<RealityKitBackend>().HandleCommandName);
 
@@ -118,27 +118,6 @@ namespace Unity.PolySpatial.Internals
             // The plugin handles only the latest version of each Command; upgrading happens upstream.
             s_OldAPIPointers.SendClientCommand(&cmdHeader, argCount, argValues, argSizes);
             s_HandleCommandMarker.End();
-        }
-
-        public unsafe bool GetCameraPose(out Pose pose)
-        {
-            fixed (Pose* pptr = &pose)
-            {
-                this.Command(PolySpatialCommand.GetCameraPose, pptr);
-            }
-
-            return true;
-        }
-
-        public bool ObsoleteTakeScreenshot(string path)
-        {
-            this.StringCommand(PolySpatialCommand.TakeScreenshot, path);
-            return true;
-        }
-
-        public Texture2D TakeScreenshot(Camera camera, int width, int height)
-        {
-            throw new NotImplementedException();
         }
 
         public bool CanReceiveNativeMesh(Mesh mesh)

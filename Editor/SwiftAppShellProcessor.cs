@@ -189,6 +189,9 @@ namespace Unity.PolySpatial.Internals.Editor
             proj.SetBuildProperty(mainAppTarget, "INFOPLIST_KEY_UIApplicationSceneManifest_Generation", "YES");
             proj.SetBuildProperty(mainAppTarget, "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents", "YES");
 
+            // TODO: UUM-161638: Explicit modules can't resolve UnityFramework's UnityRuntime dependency from the app target.
+            proj.SetBuildProperty(mainAppTarget, "SWIFT_ENABLE_EXPLICIT_MODULES", "NO");
+
         }
 
         public static bool IsSimulator()

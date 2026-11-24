@@ -94,8 +94,6 @@ typealias PolySpatialSessionData = Unity_PolySpatial_Internals_PolySpatialSessio
 typealias PolySpatialParticleReplicationMode = Unity_PolySpatial_Internals_ParticleReplicationMode
 typealias PolySpatialSortGroup = Unity_PolySpatial_Internals_PolySpatialSortGroup
 typealias PolySpatialPlatformTextData = Unity_PolySpatial_Internals_PolySpatialPlatformTextData
-typealias PolySpatialScreenshotRequest = Unity_PolySpatial_Internals_PolySpatialScreenshotRequest
-typealias PolySpatialScreenshotResult = Unity_PolySpatial_Internals_PolySpatialScreenshotResult
 typealias PolySpatialFontAsset = Unity_PolySpatial_Internals_PolySpatialFontAsset
 typealias PolySpatialWindowState = Unity_PolySpatial_Internals_PolySpatialWindowState
 typealias WindowEvent = Unity_PolySpatial_Internals_WindowEvent
@@ -105,7 +103,6 @@ typealias PolySpatialGameObjectData = Unity_PolySpatial_Internals_PolySpatialGam
 typealias PolySpatialLogWithMarkup = Unity_PolySpatial_Internals_LogWithMarkup
 typealias PolySpatialConsoleLogMessageData = Unity_PolySpatial_Internals_ConsoleLogMessageData
 typealias PolySpatialLineRendererData = Unity_PolySpatial_Internals_PolySpatialLineRendererData
-typealias PolySpatialTransformDeltaFlags = Unity_PolySpatial_Internals_PolySpatialTransformDeltaFlags
 typealias PolySpatialSourceType = Unity_PolySpatial_Internals_PolySpatialVideoSource
 typealias PolySpatialVideoAssetStatus = Unity_PolySpatial_Internals_PolySpatialVideoAssetState
 typealias PolySpatialKeyframe = Unity_PolySpatial_Internals_PolySpatialKeyframe
@@ -709,18 +706,14 @@ class PolySpatialRealityKit: PolySpatialNativeAPIProtocol {
         vfxMaterials[materialId]
     }
 
-    func GetCameraPose(_ pose: UnsafeMutablePointer<UnityEngine_Pose>?) {
-        pose?.pointee = .init()
-    }
-
-    func deleteEntities(_ viewSubgraph: PolySpatialViewSubgraph, _ ids: UnsafeBufferPointer<PolySpatialEntityID>) {
-        PolySpatialAssert(ids.count > 0, "DeleteEntities with empty ids")
+    func destroyEntities(_ viewSubgraph: PolySpatialViewSubgraph, _ ids: UnsafeBufferPointer<PolySpatialEntityID>) {
+        PolySpatialAssert(ids.count > 0, "DestroyEntities with empty ids")
 
         for entityId in ids {
             if let entity = viewSubgraph.entities.removeValue(forKey: entityId) {
                 entity.dispose()
             } else {
-                LogError("deleteEntity for \(entityId) in \(viewSubgraph) but it doesn't exist!")
+                LogError("destroyEntities for \(entityId) in \(viewSubgraph) but it doesn't exist!")
             }
         }
 
@@ -801,51 +794,6 @@ class PolySpatialRealityKit: PolySpatialNativeAPIProtocol {
             // TODO (LXR-2703): This method is causing excessive slowdown.
             // Find a more efficient way to deal with offsets.
             // entity.updateCollisionOffsets()
-            PolySpatialRealityKit.instance.skinnedMeshManager.MarkSkeletonDirty(entity)
-        }
-
-        PolySpatialRealityKit.instance.skinnedMeshManager.UpdateUnoptimizedSkeletons()
-    }
-
-    func setEntityTransformDeltas(_ viewSubgraph: PolySpatialViewSubgraph, _ entityIds: UnsafeBufferPointer<PolySpatialEntityID>,
-                                  _ deltaFlags: UnsafeBufferPointer<PolySpatialTransformDeltaFlags>,
-                                  _ deltaBuffer: UnsafeBufferPointer<UInt8>) {
-        guard var bufferPtr = deltaBuffer.baseAddress else {
-            return
-        }
-
-
-        for (index, entityId) in entityIds.enumerated() {
-            guard let entity = viewSubgraph.entities[entityId] else {
-                LogError("Missing entity in setEntityTransformDeltas!")
-                continue
-            }
-
-            let flags = deltaFlags[index]
-
-            // Skip over previous index value
-            if (flags.contains(.hasPreviousIndex)) {
-                bufferPtr = bufferPtr + MemoryLayout<Int32>.size
-            }
-
-            if (flags.contains(.hasPosition)) {
-                let positionPtr = UnsafeRawPointer(bufferPtr).bindMemory(to: PolySpatialVec3.self, capacity: 1)
-                entity.transform.translation = ConvertPolySpatialVec3PositionToFloat3(positionPtr.pointee)
-                bufferPtr = bufferPtr + MemoryLayout<PolySpatialVec3>.size
-            }
-
-            if (flags.contains(.hasRotation)) {
-                let rotationPtr = UnsafeRawPointer(bufferPtr).bindMemory(to: PolySpatialQuaternion.self, capacity: 1)
-                entity.transform.rotation = ConvertPolySpatialQuaternionToRotation(rotationPtr.pointee)
-                bufferPtr = bufferPtr + MemoryLayout<PolySpatialQuaternion>.size
-            }
-
-            if (flags.contains(.hasScale)) {
-                let scalePtr = UnsafeRawPointer(bufferPtr).bindMemory(to: PolySpatialVec3.self, capacity: 1)
-                entity.transform.scale = ConvertPolySpatialVec3VectorToFloat3(scalePtr.pointee)
-                bufferPtr = bufferPtr + MemoryLayout<PolySpatialVec3>.size
-            }
-
             PolySpatialRealityKit.instance.skinnedMeshManager.MarkSkeletonDirty(entity)
         }
 
@@ -1282,7 +1230,7 @@ class PolySpatialRealityKit: PolySpatialNativeAPIProtocol {
         updateVideoComponent(info, rendererEntity, firstTimeSetup, videoUrl)
     }
 
-    func DeleteAsset(_ id: PolySpatialAssetID) {
+    func DestroyAsset(_ id: PolySpatialAssetID) {
         if let deleter = assetDeleters.removeValue(forKey: id) {
             deleter(id)
         } else {
@@ -1406,91 +1354,6 @@ class PolySpatialRealityKit: PolySpatialNativeAPIProtocol {
         PolySpatialRealityKit.abortOnError = !runtimeFlags.contains(.dontAbortOnError)
     }
 
-    func takeScreenshot(_ request: PolySpatialScreenshotRequest) {
-        do {
-            let pngData: Data? = nil
-#if false
-            let renderer = try RealityRenderer()
-
-            let width = Int(request.resolution!.x)
-            let height = Int(request.resolution!.y)
-
-            let tmpCamera = PerspectiveCamera()
-            tmpCamera.setParent(rootEntity)
-            configure2DCamera(tmpCamera, request.camera!)
-
-            renderer.activeCamera = tmpCamera
-            // make sure the background color has alpha = 1.0
-            var bgColor = request.camera!.backgroundColor.cgColor().copy(alpha: 1.0)!
-            //renderer.cameraSettings.colorBackground = .color(bgColor)
-            renderer.cameraSettings.colorBackground = .color(.init(red: 1.0, green: 0.0, blue: 0.0, alpha: 1.0))
-
-            let textureDescriptor = MTLTextureDescriptor()
-            textureDescriptor.usage = [.renderTarget, .shaderRead]
-            textureDescriptor.pixelFormat = .bgra8Unorm
-            textureDescriptor.width = width
-            textureDescriptor.height = height
-
-            let texture = mtlDevice!.makeTexture(descriptor: textureDescriptor)!
-
-            let output = try RealityRenderer.CameraOutput(.singleProjection(colorTexture: texture))
-
-
-            let completionSemaphore = DispatchSemaphore(value: 0)
-
-            try renderer.updateAndRender(deltaTime: 0.0, cameraOutput: output, onComplete: { _ in
-                let ciImage = CIImage(mtlTexture: texture, options: nil)!
-
-                // Convert CIImage to UIImage
-                let uiImage = UIImage(ciImage: ciImage)
-                // TODO
-
-                completionSemaphore.signal()
-            })
-
-            // Wait until the screenshot is done
-            while completionSemaphore.wait(timeout: .now()) != .success {
-                RunLoop.current.run(mode: .default, before: .now)
-            }
-
-            tmpCamera.removeFromParent()
-#endif
-
-            if let pngData {
-                // Send reply message while still in the context of the request message
-                pngData.withUnsafeBytes { pngRawBytes in
-                    let pngBytes = pngRawBytes.assumingMemoryBound(to: UInt8.self)
-
-                    var replyBuilder = FlatBufferBuilder(initialSize: Int32(pngBytes.count) + 128)
-
-                    let dataOffset = replyBuilder.createVector(Array(pngBytes))
-
-                    let start = PolySpatialScreenshotResult.startPolySpatialScreenshotResult(&replyBuilder)
-                    PolySpatialScreenshotResult.add(id: request.id, &replyBuilder)
-                    PolySpatialScreenshotResult.addVectorOf(data: dataOffset, &replyBuilder)
-                    let end = PolySpatialScreenshotResult.endPolySpatialScreenshotResult(&replyBuilder, start: start)
-
-                    replyBuilder.finish(offset: end)
-
-                    self.SendHostCommand(PolySpatialHostCommand.screenshotResult, replyBuilder.sizedBuffer)
-                }
-            } else {
-                throw "No PNG data"
-            }
-        } catch {
-            LogWarning("Failed to render screenshot: \(error)")
-            var replyBuilder = FlatBufferBuilder(initialSize: 32)
-
-            let start = PolySpatialScreenshotResult.startPolySpatialScreenshotResult(&replyBuilder)
-            PolySpatialScreenshotResult.add(id: request.id, &replyBuilder)
-            let end = PolySpatialScreenshotResult.endPolySpatialScreenshotResult(&replyBuilder, start: start)
-
-            replyBuilder.finish(offset: end)
-
-            self.SendHostCommand(PolySpatialHostCommand.screenshotResult, replyBuilder.sizedBuffer)
-        }
-    }
-
     func notifyHostWindowState(_ volume: PolySpatialVolume,
                                windowEvent: WindowEvent,
                                focused: Bool)
@@ -1597,7 +1460,7 @@ class PolySpatialRealityKit: PolySpatialNativeAPIProtocol {
         case .verifyState:
             var expectedStates = String()
             ExtractArgs(argCount, args, argSizes, &expectedStates)
-            SendHostCommand(.stateVerificationResult, verifyState(expectedStates))
+            SendHostCommand(.reportStateVerificationResult, verifyState(expectedStates))
             break
         case .beginConnection:
             var connectionData: ByteBuffer?
@@ -1612,11 +1475,6 @@ class PolySpatialRealityKit: PolySpatialNativeAPIProtocol {
             break;
         case .addTrackedImage:
             break;
-        case .getCameraPose:
-            var ptr: UnsafeMutablePointer<UnityEngine_Pose>?
-            ExtractArgs(argCount, args, argSizes, &ptr)
-            GetCameraPose(ptr)
-            break
         // asset APIs
         case .createOrUpdateMeshAsset:
             var assetIdPtr: UnsafeMutablePointer<PolySpatialAssetID>?
@@ -1650,7 +1508,7 @@ class PolySpatialRealityKit: PolySpatialNativeAPIProtocol {
 
             let successInt = success ? Int32(1) : Int32(0)
             withUnsafePointer(to: successInt) {
-                SendHostCommand(PolySpatialHostCommand.textureUploadResult, assetIdPtr, $0)
+                SendHostCommand(PolySpatialHostCommand.reportTextureUploadResult, assetIdPtr, $0)
             }
             break
         case .createOrUpdateNativeTextureAsset:
@@ -1663,7 +1521,7 @@ class PolySpatialRealityKit: PolySpatialNativeAPIProtocol {
 
             let successInt = success ? Int32(1) : Int32(0)
             withUnsafePointer(to: successInt) {
-                SendHostCommand(PolySpatialHostCommand.textureUploadResult, assetIdPtr, $0)
+                SendHostCommand(PolySpatialHostCommand.reportTextureUploadResult, assetIdPtr, $0)
             }
             break
         case .createOrUpdateFontMaterialAsset:
@@ -1746,10 +1604,10 @@ class PolySpatialRealityKit: PolySpatialNativeAPIProtocol {
             CreateOrUpdateFontAsset(assetIdPtr!.pointee, fontAsset, fontData)
             break;
 
-        case .deleteAsset:
+        case .destroyAsset:
             var assetIdPtr: UnsafeMutablePointer<PolySpatialAssetID>?
             ExtractArgs(argCount, args, argSizes, &assetIdPtr)
-            DeleteAsset(assetIdPtr!.pointee)
+            DestroyAsset(assetIdPtr!.pointee)
             break
 
         // entity APIs
@@ -1761,27 +1619,20 @@ class PolySpatialRealityKit: PolySpatialNativeAPIProtocol {
             ExtractArgs(argCount, args, argSizes, &ids, &positions, &rotations, &scales)
             SetEntityTransforms(getViewSubgraph(header), .init(ids!), .init(positions!), .init(rotations!), .init(scales!))
             break
-        case .setEntityTransformDeltas, .setEntityInterpolatedTransformDeltas:
-            var ids: UnsafeMutableBufferPointer<PolySpatialEntityID>?
-            var deltaFlags: UnsafeMutableBufferPointer<PolySpatialTransformDeltaFlags>?
-            var deltaBuffer: UnsafeMutableBufferPointer<UInt8>?
-            ExtractArgs(argCount, args, argSizes, &ids, &deltaFlags, &deltaBuffer)
-            setEntityTransformDeltas(getViewSubgraph(header), .init(ids!), .init(deltaFlags!), .init(deltaBuffer!))
-            break
-        case .deleteEntities:
+        case .destroyEntities:
             var ids: UnsafeMutableBufferPointer<PolySpatialEntityID>?
             ExtractArgs(argCount, args, argSizes, &ids)
-            deleteEntities(getViewSubgraph(header), .init(ids!))
+            destroyEntities(getViewSubgraph(header), .init(ids!))
             break
-        case .createOrUpdateVolumeCamera:
+        case .createOrUpdateVolumeCameras:
             HandleChangeListArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: createOrUpdateVolumeCamera)
             break
-        case .destroyVolumeCamera:
+        case .destroyVolumeCameras:
             var ids: UnsafeMutableBufferPointer<PolySpatialEntityID>?
             ExtractArgs(argCount, args, argSizes, &ids)
             destroyVolumeCameras(getViewSubgraph(header), .init(ids!))
             break
-        case .setEntitiesState:
+        case .setEntityStates:
             HandleChangeListArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: SetEntityState)
             break
         case .setEntityParents:
@@ -1811,143 +1662,143 @@ class PolySpatialRealityKit: PolySpatialNativeAPIProtocol {
             ExtractArgs(argCount, args, argSizes, &ids, &parentIds, &positions, &rotations, &scales, &states)
             AddEntitiesWithTransforms(header.connectionId, header.viewSubgraphIndex, .init(ids!), .init(parentIds!), .init(positions!), .init(rotations!), .init(scales!), .init(states!))
             break
-        case .createOrUpdateLight:
+        case .createOrUpdateLights:
             HandleChangeListArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: createOrUpdateLight)
             break
-        case .destroyLight:
+        case .destroyLights:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroyLight)
             break
-        case .createOrUpdateCollider:
+        case .createOrUpdateColliders:
             HandleChangeListArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: createOrUpdateCollider)
             break
-        case .destroyCollider:
+        case .destroyColliders:
             handleDestroyMultipleComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroyCollider)
             break
-        case .createOrUpdateVideoPlayer:
+        case .createOrUpdateVideoPlayers:
             HandleChangeListSerializedArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: createOrUpdateVideoPlayer)
             break
-        case .destroyVideoPlayer:
+        case .destroyVideoPlayers:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: cleanUpVideoPlayer)
             break
-        case .createOrUpdateVisionOsnativeText:
+        case .createOrUpdateVisionOsnativeTexts:
             HandleChangeListSerializedArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: createOrUpdateEntityText)
             break
-        case .destroyVisionOsnativeText:
+        case .destroyVisionOsnativeTexts:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroyEntityText)
             break
-        case .createOrUpdateMeshRenderer:
+        case .createOrUpdateMeshRenderers:
             HandleChangeListSerializedArg(getViewSubgraph(header), argCount, args, argSizes,
                 entryCallback: createOrUpdateMeshRenderer)
             break
-        case .destroyMeshRenderer:
+        case .destroyMeshRenderers:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroyMeshRenderer)
             break
-        case .createOrUpdateSkinnedMeshRenderer:
+        case .createOrUpdateSkinnedMeshRenderers:
             HandleChangeListSerializedArg(getViewSubgraph(header), argCount, args, argSizes,
                 entryCallback: createOrUpdateSkinnedMeshRenderer)
             break
-        case .destroySkinnedMeshRenderer:
+        case .destroySkinnedMeshRenderers:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroySkinnedMeshRenderer)
             break
-        case .setSkinnedMeshBlendShapeData:
+        case .setSkinnedMeshBlendShapeWeights:
             HandleChangeListSerializedArg(getViewSubgraph(header), argCount, args, argSizes,
                 entryCallback: setEntitySkinnedBlendShapeInfo)
             break
-        case .setSkinnedMeshSkeletonPose:
+        case .setSkinnedMeshSkeletonPoses:
             HandleChangeListSerializedArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: setEntitySkinnedMeshSkeletonPose)
             break
-        case .createOrUpdateParticleSystem:
+        case .createOrUpdateParticleSystems:
             HandleChangeListSerializedArg(getViewSubgraph(header), argCount, args, argSizes,
                 entryCallback: particleManager.createOrUpdateParticleSystem)
             break
-        case .createOrUpdateLineRenderer:
+        case .createOrUpdateLineRenderers:
             HandleChangeListSerializedArg(getViewSubgraph(header), argCount, args, argSizes,
                 entryCallback: lineRendererManager.createOrUpdateLineRenderer)
             break
-        case .destroyLineRenderer:
+        case .destroyLineRenderers:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: lineRendererManager.destroyLineRenderer)
             break
-        case .destroyParticleSystem:
+        case .destroyParticleSystems:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: particleManager.destroyParticleSystem)
             break
-        case .createOrUpdateCanvasRenderer:
+        case .createOrUpdateCanvasRenderers:
             HandleChangeListSerializedArg(getViewSubgraph(header), argCount, args, argSizes,
                 entryCallback: createOrUpdateCanvasRenderer)
             break
-        case .destroyCanvasRenderer:
+        case .destroyCanvasRenderers:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroyCanvasRenderer)
             break
-        case .createOrUpdateAlignmentMarker:
+        case .createOrUpdateAlignmentMarkers:
             HandleChangeListArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: createOrUpdateAlignmentMarker)
             break
-        case .destroyAlignmentMarker:
+        case .destroyAlignmentMarkers:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroyAlignmentMarker)
             break
-        case .createOrUpdateSpriteRenderer:
+        case .createOrUpdateSpriteRenderers:
             HandleChangeListSerializedArg(getViewSubgraph(header), argCount, args, argSizes,
                 entryCallback: createOrUpdateSpriteRenderer)
-        case .destroySpriteRenderer:
+        case .destroySpriteRenderers:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroySpriteRenderer)
             break
-        case .createOrUpdateSpriteMask:
+        case .createOrUpdateSpriteMasks:
             HandleChangeListSerializedArg(getViewSubgraph(header), argCount, args, argSizes,
                 entryCallback: createOrUpdateSpriteMask)
-        case .destroySpriteMask:
+        case .destroySpriteMasks:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroySpriteMask)
             break
-        case .createOrUpdateVisionOssortingGroup:
+        case .createOrUpdateVisionOssortingGroups:
             HandleChangeListSerializedArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: createOrUpdateSortingGroup)
             break
-        case .destroyVisionOssortingGroup:
+        case .destroyVisionOssortingGroups:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroySortingGroup)
             break
-        case .createOrUpdateUigraphic:
+        case .createOrUpdateUigraphics:
             HandleChangeListArg(getViewSubgraph(header), argCount, args, argSizes,
                 entryCallback: createOrUpdateUIGraphic)
             break
-        case .destroyUigraphic:
+        case .destroyUigraphics:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroyUIGraphic)
             break
-        case .createOrUpdateVisionOshoverEffect:
+        case .createOrUpdateVisionOshoverEffects:
             HandleChangeListArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: createOrUpdateHoverEffect)
             break
-        case .destroyVisionOshoverEffect:
+        case .destroyVisionOshoverEffects:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroyHoverEffect)
             break
-        case .createOrUpdateVisionOsbillboard:
+        case .createOrUpdateVisionOsbillboards:
             HandleChangeListArg(getViewSubgraph(header), argCount, args, argSizes,
                 entryCallback: createOrUpdateBillboard)
             break
-        case .destroyVisionOsbillboard:
+        case .destroyVisionOsbillboards:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroyBillboard)
             break
-        case .createOrUpdateVisionOsgroundingShadow:
+        case .createOrUpdateVisionOsgroundingShadows:
             HandleChangeListArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: createOrUpdateGroundingShadow)
             break
-        case .destroyVisionOsgroundingShadow:
+        case .destroyVisionOsgroundingShadows:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroyGroundingShadow)
             break
-        case .createOrUpdateVisionOsimageBasedLight:
+        case .createOrUpdateVisionOsimageBasedLights:
             HandleChangeListArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: createOrUpdateImageBasedLight)
             break
-        case .destroyVisionOsimageBasedLight:
+        case .destroyVisionOsimageBasedLights:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroyImageBasedLight)
             break
-        case .createOrUpdateVisionOsimageBasedLightReceiver:
+        case .createOrUpdateVisionOsimageBasedLightReceivers:
             HandleChangeListArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: createOrUpdateImageBasedLightReceiver)
             break
-        case .destroyVisionOsimageBasedLightReceiver:
+        case .destroyVisionOsimageBasedLightReceivers:
             handleDestroyComponentArg(getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroyImageBasedLightReceiver)
             break
-        case .createOrUpdateVisionOsenvironmentLightingConfiguration:
+        case .createOrUpdateVisionOsenvironmentLightingConfigurations:
             HandleChangeListArg(
                 getViewSubgraph(header), argCount, args, argSizes, entryCallback: createOrUpdateEnvironmentLightingConfiguration)
             break
-        case .destroyVisionOsenvironmentLightingConfiguration:
+        case .destroyVisionOsenvironmentLightingConfigurations:
             handleDestroyComponentArg(
                 getViewSubgraph(header), argCount, args, argSizes, entryCallback: destroyEnvironmentLightingConfiguration)
             break
-        case .echoConsoleLogMessage:
+        case .echoConsoleLogMessages:
             var data: ByteBuffer?
             ExtractArgs(argCount, args, argSizes, &data)
             let consoleLogMessageData: PolySpatialConsoleLogMessageData = getRoot(byteBuffer: &data!)
@@ -1961,11 +1812,6 @@ class PolySpatialRealityKit: PolySpatialNativeAPIProtocol {
             particleManager.updateSubEmitters()
             NotifyTextureObservers()
             NotifyCollisionObservers()
-        case .screenshot:
-            var buf = ByteBuffer(assumingMemoryBound: args![0]!, capacity: Int(argSizes![0]))
-            let ssRequest: PolySpatialScreenshotRequest = getRoot(byteBuffer: &buf)
-            takeScreenshot(ssRequest)
-
         case .setLightmapSettings:
             var data: ByteBuffer?
             ExtractArgs(argCount, args, argSizes, &data)
@@ -1973,7 +1819,7 @@ class PolySpatialRealityKit: PolySpatialNativeAPIProtocol {
             lightmapData.replaceSubrange(0..<lightmapData.count, with: lightmapSettingsData.lightmaps)
 
         // VisionOS doesn't handle these commands, but we don't need to issue a warning about them.
-        case .createOrUpdateCamera, .destroyCamera, .setRenderSettings, .setGraphicsSettings, .setLayerSettings, .setTimeSettings, .setQualitySettings, .setRenderPipelineGlobalSettings, .createOrUpdateHalo, .destroyHalo, .markAssetInUse, .markAssetNotInUse, .removeAssetCacheEntries, .createOrUpdateAnimator, .destroyAnimator, .updateAnimatorParameters, .createOrUpdatePlayableGraph, .destroyPlayableGraph:
+        case .createOrUpdateCameras, .destroyCameras, .setRenderSettings, .setGraphicsSettings, .setLayerSettings, .setTimeSettings, .setQualitySettings, .setRenderPipelineGlobalSettings, .createOrUpdateHalos, .destroyHalos, .markAssetInUse, .markAssetNotInUse, .removeAssetCacheEntries, .createOrUpdateAnimators, .destroyAnimators, .setAnimatorParameters, .createOrUpdatePlayableGraphs, .destroyPlayableGraphs:
             break
 
         // The following assets are known, but not supported.
@@ -1983,28 +1829,28 @@ class PolySpatialRealityKit: PolySpatialNativeAPIProtocol {
             ExtractArgs(argCount, args, argSizes, &assetIdPtr, &data)
 
             // We don't do anything with these assets (yet), but we need a deleter to avoid throwing an error when
-            // we receive the corresponding deleteAsset message.
+            // we receive the corresponding destroyAsset message.
             assetDeleters[assetIdPtr!.pointee] = { _ in }
             break
 
         // Handled on Unity-side, do nothing for RealityKit.
-        case .sceneLoaded:
+        case .reportSceneLoaded:
             break;
 
-        case .createOrUpdateRenderingVolume, .destroyRenderingVolume:
+        case .createOrUpdateRenderingVolumes, .destroyRenderingVolumes:
             LogWarning("RealityKit does not support UnityEngine.Rendering.Volumes.")
 
         // Handled on Unity-side, do nothing for RealityKit.
         case .updateAudioStream:
             break
 
-        case .xrplaneSubsystemStart:
+        case .startXrplaneSubsystem:
             break;
 
-        case .xrplaneSubsystemStop:
+        case .stopXrplaneSubsystem:
             break;
 
-        case .remoteEditorInputCommand:
+        case .forwardUnityRemoteMessage:
             break;
 
         // Any other commands will generate an error.

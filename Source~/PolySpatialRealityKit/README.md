@@ -69,7 +69,7 @@ When the digital crown is pressed one at a time until the Home View screen appea
     - sceneWillResignActive -> sceneDidEnterBackground -> sceneDidDisconnect, sceneWillEnterForeground -> sceneDidBecomeActive
 Note that these delegates were recorded before the call to manually reopen the immersive space on app re-open was added. When there is a single immersive space in the app, the OS reopens it, causing sceneWillEnterForeground to be called. When there are multiple volumes, the OS assumes the bounded volumes are it, and doesn't reopen the immersive space.
 
-The sceneDidDisconnect delegate is called when a window is closed for whatever reason. Window dismissal could be a result of the user directly requesting a window closure (through DestroyVolumeCamera) or it could be through the OS. There's no way, so far as I can see, to differentiate between a user-requested dismissal vs an OS dismissal.
+The sceneDidDisconnect delegate is called when a window is closed for whatever reason. Window dismissal could be a result of the user directly requesting a window closure (through DestroyVolumeCameras) or it could be through the OS. There's no way, so far as I can see, to differentiate between a user-requested dismissal vs an OS dismissal.
 
 When the digital crown is pressed twice rapidly:
 - Multiple volumes, including one immersive space

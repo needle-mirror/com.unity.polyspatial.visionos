@@ -58,7 +58,7 @@ namespace Unity.PolySpatial.Internals.Editor
         }
 
         // Note: if you make changes to these xcodebuild commands, make corresponding changes to
-        // the .yamato package-pack.yml, package-pack.metafile, and Tools/build_polyspatial_package.sh
+        // Tools/build-binary-plugins.sh
 
         /// <summary>
         /// Run an external build to create an visionOS PolySpatial Plugin.

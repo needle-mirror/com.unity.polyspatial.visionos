@@ -114,10 +114,9 @@ namespace Unity.PolySpatial.Internals
 
         public unsafe void HandleCommand(PolySpatialCommandHeader cmdHeader, int argCount, void** argValues, int* argSizes)
         {
-            s_HandleCommandMarker.Begin();
+            using var marker = s_HandleCommandMarker.Auto();
             // The plugin handles only the latest version of each Command; upgrading happens upstream.
             s_OldAPIPointers.SendClientCommand(&cmdHeader, argCount, argValues, argSizes);
-            s_HandleCommandMarker.End();
         }
 
         public bool CanReceiveNativeMesh(Mesh mesh)

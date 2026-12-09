@@ -379,7 +379,6 @@ namespace Unity.PolySpatial.Internals.Editor
             {
                 FileName = cmd,
                 Arguments = args,
-                LoadUserProfile = true,
                 RedirectStandardError = true,
                 RedirectStandardInput = false,
                 RedirectStandardOutput = true,

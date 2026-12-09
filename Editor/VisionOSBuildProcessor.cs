@@ -149,8 +149,10 @@ namespace Unity.PolySpatial.Internals.Editor
                 FilterXcodeProj(outputPath, k_XcodeProjName);
                 FilterPlist(outputPath);
 
+#if UNITY_INCLUDE_TESTS
                 if ((report.summary.options & BuildOptions.IncludeTestAssemblies) != 0)
                     DisableThreadPerformanceCheckerForTests(outputPath, k_XcodeProjName);
+#endif
             }
             catch (Exception e)
             {
@@ -587,6 +589,7 @@ extension UnityPolySpatialApp {{
             pbx.WriteToFile(xcodePbx);
         }
 
+#if UNITY_INCLUDE_TESTS
         // The checker reports engine priority inversions as test issues, which makes xcodebuild treat a passing run as failed.
         static void DisableThreadPerformanceCheckerForTests(string outputPath, string xcodeProjName)
         {
@@ -605,6 +608,7 @@ extension UnityPolySpatialApp {{
                 scheme.Save(schemePath);
             }
         }
+#endif
 
         private void FilterPlist(string outputPath)
         {

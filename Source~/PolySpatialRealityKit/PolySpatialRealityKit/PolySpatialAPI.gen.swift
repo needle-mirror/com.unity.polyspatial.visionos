@@ -12,7 +12,7 @@ internal enum Unity_PolySpatial_PolySpatialMagicCookie: UInt64, FlatbuffersVecto
   internal typealias T = UInt64
   internal static var byteSize: Int { return MemoryLayout<UInt64>.size }
   internal var value: UInt64 { return self.rawValue }
-  case value = 1795200296526216000
+  case value = 1795221830484527000
 
   internal static var max: Unity_PolySpatial_PolySpatialMagicCookie { return .value }
   internal static var min: Unity_PolySpatial_PolySpatialMagicCookie { return .value }
@@ -1233,11 +1233,8 @@ internal enum Unity_PolySpatial_Internals_PolySpatialPlayableType: Int32, Flatbu
   case animationPose = 7
   case animationMotionXtoDelta = 8
   case animationOffset = 9
-  ///  Public audio types follow the internal block so the PlayablesBridge casts above stay valid.
-  case audioClip = 10
-  case audioMixer = 11
 
-  internal static var max: Unity_PolySpatial_Internals_PolySpatialPlayableType { return .audioMixer }
+  internal static var max: Unity_PolySpatial_Internals_PolySpatialPlayableType { return .animationOffset }
   internal static var min: Unity_PolySpatial_Internals_PolySpatialPlayableType { return .unsupported }
 }
 
@@ -1261,9 +1258,8 @@ internal enum Unity_PolySpatial_Internals_PolySpatialPlayableOutputType: Int32, 
   internal var value: Int32 { return self.rawValue }
   case unsupported = 0
   case animation = 1
-  case audio = 2
 
-  internal static var max: Unity_PolySpatial_Internals_PolySpatialPlayableOutputType { return .audio }
+  internal static var max: Unity_PolySpatial_Internals_PolySpatialPlayableOutputType { return .animation }
   internal static var min: Unity_PolySpatial_Internals_PolySpatialPlayableOutputType { return .unsupported }
 }
 
@@ -1279,30 +1275,11 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableSharedFlags: Opti
 
   internal static var byteSize: Int { return MemoryLayout<UInt16>.size }
   internal var value: UInt16 { return self.rawValue }
-  internal static let isPlaying = Unity_PolySpatial_Internals_PolySpatialPlayableSharedFlags(rawValue: 16384)
   internal static let isDone = Unity_PolySpatial_Internals_PolySpatialPlayableSharedFlags(rawValue: 32768)
 
   internal static let none: Unity_PolySpatial_Internals_PolySpatialPlayableSharedFlags = []
-  internal static let all: Unity_PolySpatial_Internals_PolySpatialPlayableSharedFlags = [.isPlaying, .isDone]
+  internal static let all: Unity_PolySpatial_Internals_PolySpatialPlayableSharedFlags = [.isDone]
   internal static var min: Unity_PolySpatial_Internals_PolySpatialPlayableSharedFlags { [] }
-}
-
-
-internal struct Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableFlags: OptionSet, Enum, Verifiable {
-  internal typealias T = UInt16
-  internal let rawValue: T
-
-  internal init(rawValue: T) {
-    self.rawValue = rawValue
-  }
-
-  internal static var byteSize: Int { return MemoryLayout<UInt16>.size }
-  internal var value: UInt16 { return self.rawValue }
-  internal static let looped = Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableFlags(rawValue: 1)
-
-  internal static let none: Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableFlags = []
-  internal static let all: Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableFlags = [.looped]
-  internal static var min: Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableFlags { [] }
 }
 
 
@@ -6237,52 +6214,6 @@ internal struct Unity_PolySpatial_Internals_PolySpatialAnimationLayerMixerAvatar
   internal var byteCount: Int32 { return _accessor.readBuffer(of: Int32.self, at: 4) }
 }
 
-internal struct Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState: NativeStruct, FlatbuffersVectorInitializable, Verifiable, FlatbuffersInitializable {
-
-  static func validateVersion() { FlatBuffersVersion_25_12_19() }
-
-  private var _volume: Float32
-  private var _stereoPan: Float32
-  private var _spatialBlend: Float32
-
-  internal init(_ bb: ByteBuffer, o: Int32) {
-    self = bb.read(def: Self.self, position: Int(o))
-  }
-
-  internal init(volume: Float32, stereoPan: Float32, spatialBlend: Float32) {
-    _volume = volume
-    _stereoPan = stereoPan
-    _spatialBlend = spatialBlend
-  }
-
-  internal init() {
-    _volume = 0.0
-    _stereoPan = 0.0
-    _spatialBlend = 0.0
-  }
-
-  internal var volume: Float32 { _volume }
-  internal var stereoPan: Float32 { _stereoPan }
-  internal var spatialBlend: Float32 { _spatialBlend }
-
-  internal static func verify<T>(_ verifier: inout Verifier, at position: Int, of type: T.Type) throws where T: Verifiable {
-    try verifier.inBuffer(position: position, of: Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState.self)
-  }
-}
-
-internal struct Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState_Mutable: FlatBufferStruct, FlatbuffersVectorInitializable {
-
-  static func validateVersion() { FlatBuffersVersion_25_12_19() }
-  internal var __buffer: ByteBuffer! { return _accessor.bb }
-  private var _accessor: Struct
-
-  internal init(_ bb: ByteBuffer, o: Int32) { _accessor = Struct(bb: bb, position: o) }
-
-  internal var volume: Float32 { return _accessor.readBuffer(of: Float32.self, at: 0) }
-  internal var stereoPan: Float32 { return _accessor.readBuffer(of: Float32.self, at: 4) }
-  internal var spatialBlend: Float32 { return _accessor.readBuffer(of: Float32.self, at: 8) }
-}
-
 ///  Describes one output of the graph.
 internal struct Unity_PolySpatial_Internals_PolySpatialPlayableOutput: NativeStruct, FlatbuffersVectorInitializable, Verifiable, FlatbuffersInitializable {
 
@@ -6294,7 +6225,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableOutput: NativeStr
   ///  Output port index of source playable.
   private var _sourceOutputPort: Int32
   private var padding0__: UInt32 = 0
-  ///  GameObject of the Animator or AudioSource this output drives; None for an unbound audio output.
+  ///  GameObject of the Animator this output drives.
   private var _targetId: Unity_PolySpatial_Internals_PolySpatialEntityID
 
   internal init(_ bb: ByteBuffer, o: Int32) {
@@ -6320,7 +6251,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableOutput: NativeStr
   internal var sourcePlayableIndex: Int32 { _sourcePlayableIndex }
   ///  Output port index of source playable.
   internal var sourceOutputPort: Int32 { _sourceOutputPort }
-  ///  GameObject of the Animator or AudioSource this output drives; None for an unbound audio output.
+  ///  GameObject of the Animator this output drives.
   internal var targetId: Unity_PolySpatial_Internals_PolySpatialEntityID { _targetId }
 
   internal static func verify<T>(_ verifier: inout Verifier, at position: Int, of type: T.Type) throws where T: Verifiable {
@@ -12062,7 +11993,6 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology: Fl
     case animationOffsets = 16
     case outputs = 18
     case topologyHash = 20
-    case audioClips = 22
     var v: Int32 { Int32(self.rawValue) }
     var p: VOffset { self.rawValue }
   }
@@ -12099,11 +12029,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology: Fl
   internal func withUnsafePointerToOutputs<T>(_ body: (UnsafeRawBufferPointer, Int) throws -> T) rethrows -> T? { return try _accessor.withUnsafePointerToSlice(at: VTOFFSET.outputs.v, body: body) }
   internal var topologyHash: Unity_PolySpatial_Internals_PolySpatialHash128! { let o = _accessor.offset(VTOFFSET.topologyHash.v); return _accessor.readBuffer(of: Unity_PolySpatial_Internals_PolySpatialHash128.self, at: o) }
   internal var mutableTopologyHash: Unity_PolySpatial_Internals_PolySpatialHash128_Mutable! { let o = _accessor.offset(VTOFFSET.topologyHash.v); return Unity_PolySpatial_Internals_PolySpatialHash128_Mutable(_accessor.bb, o: o + _accessor.position) }
-  ///  Sized based on the number of AudioClipPlayables, indexed by typedDataIndex when playableType is AudioClip.
-  internal var audioClips: FlatbufferVector<Unity_PolySpatial_Internals_PolySpatialAssetID> { return _accessor.vector(at: VTOFFSET.audioClips.v, byteSize: 24) }
-  internal var mutableAudioClips: FlatbufferVector<Unity_PolySpatial_Internals_PolySpatialAssetID_Mutable> { return _accessor.vector(at: VTOFFSET.audioClips.v, byteSize: 24) }
-  internal func withUnsafePointerToAudioClips<T>(_ body: (UnsafeRawBufferPointer, Int) throws -> T) rethrows -> T? { return try _accessor.withUnsafePointerToSlice(at: VTOFFSET.audioClips.v, body: body) }
-  internal static func startPolySpatialPlayableGraphTopology(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 10) }
+  internal static func startPolySpatialPlayableGraphTopology(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 9) }
   internal static func addVectorOf(playables: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: playables, at: VTOFFSET.playables.p) }
   internal static func startVectorOfPlayables(_ size: Int, in builder: inout FlatBufferBuilder) {
     builder.startVector(size * MemoryLayout<Unity_PolySpatial_Internals_PolySpatialPlayable>.size, elementSize: MemoryLayout<Unity_PolySpatial_Internals_PolySpatialPlayable>.alignment)
@@ -12131,10 +12057,6 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology: Fl
     builder.startVector(size * MemoryLayout<Unity_PolySpatial_Internals_PolySpatialPlayableOutput>.size, elementSize: MemoryLayout<Unity_PolySpatial_Internals_PolySpatialPlayableOutput>.alignment)
   }
   internal static func add(topologyHash: Unity_PolySpatial_Internals_PolySpatialHash128?, _ fbb: inout FlatBufferBuilder) { guard let topologyHash = topologyHash else { return }; fbb.create(struct: topologyHash, position: VTOFFSET.topologyHash.p) }
-  internal static func addVectorOf(audioClips: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: audioClips, at: VTOFFSET.audioClips.p) }
-  internal static func startVectorOfAudioClips(_ size: Int, in builder: inout FlatBufferBuilder) {
-    builder.startVector(size * MemoryLayout<Unity_PolySpatial_Internals_PolySpatialAssetID>.size, elementSize: MemoryLayout<Unity_PolySpatial_Internals_PolySpatialAssetID>.alignment)
-  }
   internal static func endPolySpatialPlayableGraphTopology(_ fbb: inout FlatBufferBuilder, start: UOffset) -> Offset { let end = Offset(offset: fbb.endTable(at: start)); fbb.require(table: end, fields: [20]); return end }
   internal static func createPolySpatialPlayableGraphTopology(
     _ fbb: inout FlatBufferBuilder,
@@ -12146,8 +12068,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology: Fl
     animationClipsVectorOffset animationClips: Offset = Offset(),
     animationOffsetsVectorOffset animationOffsets: Offset = Offset(),
     outputsVectorOffset outputs: Offset = Offset(),
-    topologyHash: Unity_PolySpatial_Internals_PolySpatialHash128,
-    audioClipsVectorOffset audioClips: Offset = Offset()
+    topologyHash: Unity_PolySpatial_Internals_PolySpatialHash128
   ) -> Offset {
     let __start = Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology.startPolySpatialPlayableGraphTopology(&fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology.addVectorOf(playables: playables, &fbb)
@@ -12159,7 +12080,6 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology: Fl
     Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology.addVectorOf(animationOffsets: animationOffsets, &fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology.addVectorOf(outputs: outputs, &fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology.add(topologyHash: topologyHash, &fbb)
-    Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology.addVectorOf(audioClips: audioClips, &fbb)
     return Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology.endPolySpatialPlayableGraphTopology(&fbb, start: __start)
   }
 
@@ -12174,7 +12094,6 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphTopology: Fl
     try _v.visit(field: VTOFFSET.animationOffsets.p, fieldName: "animationOffsets", required: false, type: ForwardOffset<Vector<Unity_PolySpatial_Internals_PolySpatialAnimationOffsetPlayable, Unity_PolySpatial_Internals_PolySpatialAnimationOffsetPlayable>>.self)
     try _v.visit(field: VTOFFSET.outputs.p, fieldName: "outputs", required: false, type: ForwardOffset<Vector<Unity_PolySpatial_Internals_PolySpatialPlayableOutput, Unity_PolySpatial_Internals_PolySpatialPlayableOutput>>.self)
     try _v.visit(field: VTOFFSET.topologyHash.p, fieldName: "topologyHash", required: true, type: Unity_PolySpatial_Internals_PolySpatialHash128.self)
-    try _v.visit(field: VTOFFSET.audioClips.p, fieldName: "audioClips", required: false, type: ForwardOffset<Vector<Unity_PolySpatial_Internals_PolySpatialAssetID, Unity_PolySpatial_Internals_PolySpatialAssetID>>.self)
     _v.finish()
   }
 }
@@ -12198,7 +12117,6 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphState: FlatB
     case inputWeights = 16
     case outputWeights = 18
     case clipCycleOffsets = 20
-    case audioClipStates = 22
     var v: Int32 { Int32(self.rawValue) }
     var p: VOffset { self.rawValue }
   }
@@ -12223,11 +12141,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphState: FlatB
   ///  Sized by number of AnimationClipPlayable
   internal var clipCycleOffsets: FlatbufferVector<Float32> { return _accessor.vector(at: VTOFFSET.clipCycleOffsets.v, byteSize: 4) }
   internal func withUnsafePointerToClipCycleOffsets<T>(_ body: (UnsafeRawBufferPointer, Int) throws -> T) rethrows -> T? { return try _accessor.withUnsafePointerToSlice(at: VTOFFSET.clipCycleOffsets.v, body: body) }
-  ///  Sized by number of AudioClipPlayable, indexed by typedDataIndex.
-  internal var audioClipStates: FlatbufferVector<Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState> { return _accessor.vector(at: VTOFFSET.audioClipStates.v, byteSize: 12) }
-  internal var mutableAudioClipStates: FlatbufferVector<Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState_Mutable> { return _accessor.vector(at: VTOFFSET.audioClipStates.v, byteSize: 12) }
-  internal func withUnsafePointerToAudioClipStates<T>(_ body: (UnsafeRawBufferPointer, Int) throws -> T) rethrows -> T? { return try _accessor.withUnsafePointerToSlice(at: VTOFFSET.audioClipStates.v, body: body) }
-  internal static func startPolySpatialPlayableGraphState(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 10) }
+  internal static func startPolySpatialPlayableGraphState(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 9) }
   internal static func add(timeUpdateMode: Unity_PolySpatial_Internals_PolySpatialDirectorUpdateMode, _ fbb: inout FlatBufferBuilder) { fbb.add(element: timeUpdateMode.rawValue, def: 0, at: VTOFFSET.timeUpdateMode.p) }
   internal static func add(isPlaying: Bool, _ fbb: inout FlatBufferBuilder) { fbb.add(element: isPlaying, def: false,
    at: VTOFFSET.isPlaying.p) }
@@ -12239,10 +12153,6 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphState: FlatB
   internal static func addVectorOf(inputWeights: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: inputWeights, at: VTOFFSET.inputWeights.p) }
   internal static func addVectorOf(outputWeights: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: outputWeights, at: VTOFFSET.outputWeights.p) }
   internal static func addVectorOf(clipCycleOffsets: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: clipCycleOffsets, at: VTOFFSET.clipCycleOffsets.p) }
-  internal static func addVectorOf(audioClipStates: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: audioClipStates, at: VTOFFSET.audioClipStates.p) }
-  internal static func startVectorOfAudioClipStates(_ size: Int, in builder: inout FlatBufferBuilder) {
-    builder.startVector(size * MemoryLayout<Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState>.size, elementSize: MemoryLayout<Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState>.alignment)
-  }
   internal static func endPolySpatialPlayableGraphState(_ fbb: inout FlatBufferBuilder, start: UOffset) -> Offset { let end = Offset(offset: fbb.endTable(at: start)); return end }
   internal static func createPolySpatialPlayableGraphState(
     _ fbb: inout FlatBufferBuilder,
@@ -12254,8 +12164,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphState: FlatB
     playableSpeedVectorOffset playableSpeed: Offset = Offset(),
     inputWeightsVectorOffset inputWeights: Offset = Offset(),
     outputWeightsVectorOffset outputWeights: Offset = Offset(),
-    clipCycleOffsetsVectorOffset clipCycleOffsets: Offset = Offset(),
-    audioClipStatesVectorOffset audioClipStates: Offset = Offset()
+    clipCycleOffsetsVectorOffset clipCycleOffsets: Offset = Offset()
   ) -> Offset {
     let __start = Unity_PolySpatial_Internals_PolySpatialPlayableGraphState.startPolySpatialPlayableGraphState(&fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableGraphState.add(timeUpdateMode: timeUpdateMode, &fbb)
@@ -12267,7 +12176,6 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphState: FlatB
     Unity_PolySpatial_Internals_PolySpatialPlayableGraphState.addVectorOf(inputWeights: inputWeights, &fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableGraphState.addVectorOf(outputWeights: outputWeights, &fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableGraphState.addVectorOf(clipCycleOffsets: clipCycleOffsets, &fbb)
-    Unity_PolySpatial_Internals_PolySpatialPlayableGraphState.addVectorOf(audioClipStates: audioClipStates, &fbb)
     return Unity_PolySpatial_Internals_PolySpatialPlayableGraphState.endPolySpatialPlayableGraphState(&fbb, start: __start)
   }
 
@@ -12282,7 +12190,6 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableGraphState: FlatB
     try _v.visit(field: VTOFFSET.inputWeights.p, fieldName: "inputWeights", required: false, type: ForwardOffset<Vector<Float32, Float32>>.self)
     try _v.visit(field: VTOFFSET.outputWeights.p, fieldName: "outputWeights", required: false, type: ForwardOffset<Vector<Float32, Float32>>.self)
     try _v.visit(field: VTOFFSET.clipCycleOffsets.p, fieldName: "clipCycleOffsets", required: false, type: ForwardOffset<Vector<Float32, Float32>>.self)
-    try _v.visit(field: VTOFFSET.audioClipStates.p, fieldName: "audioClipStates", required: false, type: ForwardOffset<Vector<Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState, Unity_PolySpatial_Internals_PolySpatialAudioClipPlayableState>>.self)
     _v.finish()
   }
 }
@@ -12340,54 +12247,45 @@ internal struct Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData: Fla
   internal init(_ bb: ByteBuffer, o: Int32) { _accessor = Table(bb: bb, position: o) }
 
   private enum VTOFFSET: VOffset {
-    case animationGraph = 4
+    case graph = 4
     case time = 6
     case duration = 8
     case extrapolationMode = 10
-    case audioGraph = 12
     var v: Int32 { Int32(self.rawValue) }
     var p: VOffset { self.rawValue }
   }
 
-  ///  The graph's animation outputs. Absent when animation isn't replicated or the graph has none.
-  internal var animationGraph: Unity_PolySpatial_Internals_PolySpatialPlayableGraphData? { let o = _accessor.offset(VTOFFSET.animationGraph.v); return o == 0 ? nil : Unity_PolySpatial_Internals_PolySpatialPlayableGraphData(_accessor.bb, o: _accessor.indirect(o + _accessor.position)) }
+  internal var graph: Unity_PolySpatial_Internals_PolySpatialPlayableGraphData! { let o = _accessor.offset(VTOFFSET.graph.v); return Unity_PolySpatial_Internals_PolySpatialPlayableGraphData(_accessor.bb, o: _accessor.indirect(o + _accessor.position)) }
   internal var time: Double { let o = _accessor.offset(VTOFFSET.time.v); return o == 0 ? 0.0 : _accessor.readBuffer(of: Double.self, at: o) }
   internal var duration: Double { let o = _accessor.offset(VTOFFSET.duration.v); return o == 0 ? 0.0 : _accessor.readBuffer(of: Double.self, at: o) }
   internal var extrapolationMode: Unity_PolySpatial_Internals_PolySpatialDirectorWrapMode { let o = _accessor.offset(VTOFFSET.extrapolationMode.v); return o == 0 ? .hold : Unity_PolySpatial_Internals_PolySpatialDirectorWrapMode(rawValue: _accessor.readBuffer(of: Int32.self, at: o)) ?? .hold }
-  ///  The graph's audio outputs, sent apart from animationGraph so a change to either rebuilds only its own graph.
-  ///  Absent when audio isn't replicated.
-  internal var audioGraph: Unity_PolySpatial_Internals_PolySpatialPlayableGraphData? { let o = _accessor.offset(VTOFFSET.audioGraph.v); return o == 0 ? nil : Unity_PolySpatial_Internals_PolySpatialPlayableGraphData(_accessor.bb, o: _accessor.indirect(o + _accessor.position)) }
-  internal static func startPolySpatialPlayableDirectorData(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 5) }
-  internal static func add(animationGraph: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: animationGraph, at: VTOFFSET.animationGraph.p) }
+  internal static func startPolySpatialPlayableDirectorData(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 4) }
+  internal static func add(graph: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: graph, at: VTOFFSET.graph.p) }
   internal static func add(time: Double, _ fbb: inout FlatBufferBuilder) { fbb.add(element: time, def: 0.0, at: VTOFFSET.time.p) }
   internal static func add(duration: Double, _ fbb: inout FlatBufferBuilder) { fbb.add(element: duration, def: 0.0, at: VTOFFSET.duration.p) }
   internal static func add(extrapolationMode: Unity_PolySpatial_Internals_PolySpatialDirectorWrapMode, _ fbb: inout FlatBufferBuilder) { fbb.add(element: extrapolationMode.rawValue, def: 0, at: VTOFFSET.extrapolationMode.p) }
-  internal static func add(audioGraph: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: audioGraph, at: VTOFFSET.audioGraph.p) }
-  internal static func endPolySpatialPlayableDirectorData(_ fbb: inout FlatBufferBuilder, start: UOffset) -> Offset { let end = Offset(offset: fbb.endTable(at: start)); return end }
+  internal static func endPolySpatialPlayableDirectorData(_ fbb: inout FlatBufferBuilder, start: UOffset) -> Offset { let end = Offset(offset: fbb.endTable(at: start)); fbb.require(table: end, fields: [4]); return end }
   internal static func createPolySpatialPlayableDirectorData(
     _ fbb: inout FlatBufferBuilder,
-    animationGraphOffset animationGraph: Offset = Offset(),
+    graphOffset graph: Offset,
     time: Double = 0.0,
     duration: Double = 0.0,
-    extrapolationMode: Unity_PolySpatial_Internals_PolySpatialDirectorWrapMode = .hold,
-    audioGraphOffset audioGraph: Offset = Offset()
+    extrapolationMode: Unity_PolySpatial_Internals_PolySpatialDirectorWrapMode = .hold
   ) -> Offset {
     let __start = Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData.startPolySpatialPlayableDirectorData(&fbb)
-    Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData.add(animationGraph: animationGraph, &fbb)
+    Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData.add(graph: graph, &fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData.add(time: time, &fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData.add(duration: duration, &fbb)
     Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData.add(extrapolationMode: extrapolationMode, &fbb)
-    Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData.add(audioGraph: audioGraph, &fbb)
     return Unity_PolySpatial_Internals_PolySpatialPlayableDirectorData.endPolySpatialPlayableDirectorData(&fbb, start: __start)
   }
 
   internal static func verify<T>(_ verifier: inout Verifier, at position: Int, of type: T.Type) throws where T: Verifiable {
     var _v = try verifier.visitTable(at: position)
-    try _v.visit(field: VTOFFSET.animationGraph.p, fieldName: "animationGraph", required: false, type: ForwardOffset<Unity_PolySpatial_Internals_PolySpatialPlayableGraphData>.self)
+    try _v.visit(field: VTOFFSET.graph.p, fieldName: "graph", required: true, type: ForwardOffset<Unity_PolySpatial_Internals_PolySpatialPlayableGraphData>.self)
     try _v.visit(field: VTOFFSET.time.p, fieldName: "time", required: false, type: Double.self)
     try _v.visit(field: VTOFFSET.duration.p, fieldName: "duration", required: false, type: Double.self)
     try _v.visit(field: VTOFFSET.extrapolationMode.p, fieldName: "extrapolationMode", required: false, type: Unity_PolySpatial_Internals_PolySpatialDirectorWrapMode.self)
-    try _v.visit(field: VTOFFSET.audioGraph.p, fieldName: "audioGraph", required: false, type: ForwardOffset<Unity_PolySpatial_Internals_PolySpatialPlayableGraphData>.self)
     _v.finish()
   }
 }
@@ -12716,7 +12614,7 @@ internal struct Unity_PolySpatial_Internals_PolySpatialSpriteRenderData: FlatBuf
   }
 }
 
-///  Defines the information needed to create a UPaperSprite asset in Unreal
+///  Defines the information needed to create an external sprite asset.
 internal struct Unity_PolySpatial_Internals_PolySpatialSpriteAssetData: FlatBufferTable, FlatbuffersVectorInitializable, Verifiable {
 
   static func validateVersion() { FlatBuffersVersion_25_12_19() }

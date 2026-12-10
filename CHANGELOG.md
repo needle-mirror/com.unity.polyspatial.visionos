@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 For general changes to PolySpatial, refer to the [PolySpatial Changelog](https://docs.unity3d.com/Packages/com.unity.polyspatial@latest?subfolder=/changelog/CHANGELOG.html).
 
+## [4.0.1] - 2026-12-10
+
+Version incremented to synchronize with other PolySpatial and visionOS package versions.
+
 ## [4.0.0] - 2026-12-09
 
 ### Changed
